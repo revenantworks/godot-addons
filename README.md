@@ -23,3 +23,7 @@ Five free pixel-perfect 2D shaders for Godot 4.7: outline, hit flash, palette sw
 [folder](pixel-fx/) · [releases](https://github.com/revenantworks/godot-addons/releases?q=pixel-fx-v)
 
 Not affiliated with the Godot Foundation or Redot.
+
+## Local CI
+
+Local CI (what the workflows run, one PASS/FAIL line per step): `python tools/ci_local.py`.
