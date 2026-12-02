@@ -1,4 +1,4 @@
-# Revenantworks Godot addons
+# Revenantworks™ Godot addons
 
 Free addons for Godot 4 by Revenantworks, one folder each. Each release is a zip on this repo's
 Releases page; install it from the Godot Asset Library or the Godot Asset Store, or copy its
