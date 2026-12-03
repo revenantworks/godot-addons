@@ -60,8 +60,9 @@ then 21 render tests checked pixel by pixel on a software GPU. Run it before you
 
 ## Art
 
-Demo art must be CC0 or your own work. Credit it in `demo/art/CREDITS.md`. No AI-made images,
-sounds or fonts.
+Art you contribute must be CC0 or your own work. Credit it in `demo/art/CREDITS.md`. No AI-made
+images, sounds or fonts. The demo sprite is the one exception: Revenantworks made it with AI
+help, and the credits say how.
 
 ## Commits
 

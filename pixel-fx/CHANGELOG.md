@@ -4,6 +4,10 @@ All notable changes to Pixel FX Starter. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
+A fix for `pixelate`, and a sharper demo. If you use `pixelate` on the screen, update.
+
 ### Fixed
 
 - `pixelate` in screen mode drew thin wrong lines at the edges of its big pixels, most
@@ -19,6 +23,9 @@ All notable changes to Pixel FX Starter. Versions follow semantic versioning.
   each shader. The demo starts with `pixel_size` 4 and `block_size` 2, which suit the
   bigger sprite. The shaders' own defaults are the same.
 - The screenshots are new, at 1920x1080.
+- `CONTRIBUTING.md` says that the demo sprite was made with AI help. Contributed art still
+  has to be CC0 or your own, with no AI-made images, sounds or fonts.
+- `SECURITY.md` says in plain words that no reply or fix is guaranteed.
 
 ## [0.1.0] - 2026-10-31
 
