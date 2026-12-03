@@ -5,7 +5,7 @@
 Five free 2D shaders for Godot 4.7 that keep pixel art crisp: `outline`, `hit_flash`,
 `palette_swap`, `dissolve` and `pixelate`. One demo scene shows them all. Apache-2.0 licence.
 
-![The demo scene: each shader on the same 16x16 wizard sprite, with a slider or toggle per setting](screenshots/01-all-effects.png)
+![The demo scene: the same 64x64 pixel wizard five times, with a white outline, flashing white, in ember colours, half dissolved and in big pixels, with a slider or toggle per setting](screenshots/01-all-effects.png)
 
 ## What it does
 
@@ -109,9 +109,9 @@ it pixelates that viewport only.
 ## Demo
 
 Open the project in Godot 4.7 and press F5. `demo/demo.tscn` shows each shader on one
-sprite with a slider or toggle per setting. The sprite is from Tiny Dungeon by Kenney
-(CC0, https://kenney.nl); see `demo/art/CREDITS.md`. Keys: **Space** hit flash, **P** pixelate the
-whole screen, **A** animate on or off.
+sprite with a slider or toggle per setting. The sprite is a 64x64 wizard in 16 colours, made
+for this demo with AI help; `demo/art/CREDITS.md` says how. Keys: **Space** hit flash,
+**P** pixelate the whole screen, **A** animate on or off.
 
 ## Tests
 
@@ -137,7 +137,7 @@ Store screenshots come from the real demo scene only (the ones in `screenshots/`
 this way):
 
 ```
-godot --path . -s res://tools/capture_screenshots.gd
+godot --path . --resolution 1920x1080 -s res://tools/capture_screenshots.gd
 ```
 
 ## Licence
@@ -173,7 +173,9 @@ no priority, no features and no updates.
 ## AI use
 
 The shader code, demo scene, tools and tests were written with Claude (Anthropic) and are
-reviewed and tested by Revenantworks. No image, sound or font in this asset is AI-made: the
-demo sprite is Kenney CC0 art.
+reviewed and tested by Revenantworks. The demo sprite and its palette were made with AI help:
+a local image model drew a sketch, and a script written by Claude redrew it pixel by pixel.
+See `demo/art/CREDITS.md`. The asset has no sound and no font. The addon folder
+`addons/pixel_fx/` holds no image.
 
 Made by Revenantworks.

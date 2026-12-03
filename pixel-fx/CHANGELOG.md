@@ -4,7 +4,21 @@ All notable changes to Pixel FX Starter. Versions follow semantic versioning.
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- `pixelate` in screen mode drew thin wrong lines at the edges of its big pixels, most
+  visible with a `pixel_size` that is not a power of two. Every big pixel is now one
+  colour. No parameter changed. The render test now also checks a `pixel_size` of 12.
+
+### Changed
+
+- The demo has a new sprite: a 64x64 wizard in 16 colours, made for this demo with AI
+  help, with three hand-picked palettes (ember, moss, frost). It replaces the 16x16 tile
+  by Kenney. `demo/art/CREDITS.md` says how it was made.
+- The demo layout: bigger sprites at a whole-number scale, a card and a clear title for
+  each shader. The demo starts with `pixel_size` 4 and `block_size` 2, which suit the
+  bigger sprite. The shaders' own defaults are the same.
+- The screenshots are new, at 1920x1080.
 
 ## [0.1.0] - 2026-10-31
 

@@ -3,15 +3,17 @@ extends SceneTree
 ## Needs a real renderer, so do not pass --headless.
 ##
 ## Run from the project folder:
-##   godot --path . -s res://tools/capture_screenshots.gd
-## Output: tools/out/*.png at the window size (1280x720 by default).
+##   godot --path . --resolution 1920x1080 -s res://tools/capture_screenshots.gd
+## Output: tools/out/*.png at the window size (1280x720 without --resolution).
 
 const OUT_DIR := "res://tools/out"
-## Seconds into the demo, and a name for each shot.
+## "at" is the demo's own clock in seconds, so a slow first frame cannot shift a
+## shot. 01 is taken while the hit flash is on. 03 turns the screen pixelate on
+## with bigger pixels than the sprite's own.
 const SHOTS := [
-	{"at": 0.6, "name": "01-all-effects", "pixelate": false},
-	{"at": 2.2, "name": "02-dissolve-and-palette", "pixelate": false},
-	{"at": 2.4, "name": "03-pixelate-screen", "pixelate": true},
+	{"at": 1.54, "name": "01-all-effects", "pixelate": 0},
+	{"at": 6.9, "name": "02-dissolve-and-palette", "pixelate": 0},
+	{"at": 7.2, "name": "03-pixelate-screen", "pixelate": 12},
 ]
 
 
@@ -23,11 +25,12 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	var demo: Control = load("res://demo/demo.tscn").instantiate()
 	root.add_child(demo)
-	var start := Time.get_ticks_msec()
 	for shot: Dictionary in SHOTS:
-		while (Time.get_ticks_msec() - start) / 1000.0 < shot.at:
+		while demo._time < shot.at:
 			await process_frame
-		demo.screen_toggle.button_pressed = shot.pixelate
+		demo.screen_toggle.button_pressed = shot.pixelate > 0
+		if shot.pixelate > 0:
+			demo.drive("pixelate", "pixel_size", shot.pixelate)
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
 		var img := root.get_texture().get_image()

@@ -38,17 +38,17 @@ shader = ExtResource("7_dissolve")
 shader_parameter/progress = 0.0
 shader_parameter/edge_color = Color(1, 0.55, 0.1, 1)
 shader_parameter/edge_width = 0.08
-shader_parameter/block_size = 1
+shader_parameter/block_size = 2
 shader_parameter/seed = 0
 
 [sub_resource type="ShaderMaterial" id="Mat_pixelate_sprite"]
 shader = ExtResource("8_pixelate")
-shader_parameter/pixel_size = 3
+shader_parameter/pixel_size = 4
 shader_parameter/use_screen = false
 
 [sub_resource type="ShaderMaterial" id="Mat_pixelate_screen"]
 shader = ExtResource("8_pixelate")
-shader_parameter/pixel_size = 3
+shader_parameter/pixel_size = 4
 shader_parameter/use_screen = true
 
 [node name="Demo" type="Control"]
@@ -74,37 +74,47 @@ color = Color(0.13, 0.14, 0.2, 1)
 [node name="Title" type="Label" parent="."]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 6.0
+offset_top = 4.0
 offset_right = 632.0
-offset_bottom = 20.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
 text = "Pixel FX Starter: five pixel-art shaders"
 horizontal_alignment = 1
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Stage" type="Node2D" parent="."]
 
 [node name="Outline" type="Sprite2D" parent="Stage"]
 material = SubResource("Mat_outline")
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("2_sprite")
 
 [node name="HitFlash" type="Sprite2D" parent="Stage"]
 material = SubResource("Mat_hit_flash")
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("2_sprite")
 
 [node name="PaletteSwap" type="Sprite2D" parent="Stage"]
 material = SubResource("Mat_palette_swap")
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("2_sprite")
 
 [node name="Dissolve" type="Sprite2D" parent="Stage"]
 material = SubResource("Mat_dissolve")
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("2_sprite")
 
 [node name="Pixelate" type="Sprite2D" parent="Stage"]
 material = SubResource("Mat_pixelate_sprite")
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("2_sprite")
 
 [node name="Panels" type="Control" parent="."]

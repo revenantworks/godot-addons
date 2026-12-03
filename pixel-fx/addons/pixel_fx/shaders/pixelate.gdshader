@@ -23,10 +23,13 @@ void vertex() {
 void fragment() {
 	int s = max(pixel_size, 1);
 	if (use_screen) {
-		vec2 px = floor(SCREEN_UV / SCREEN_PIXEL_SIZE);
-		vec2 cell = floor(px / float(s)) * float(s);
-		vec2 uv = (cell + 0.5) * SCREEN_PIXEL_SIZE;
-		COLOR = texture(screen_texture, uv);
+		// Whole-number maths: a float 12.0 / 12.0 can land just below 1.0 on a GPU.
+		ivec2 px = ivec2(floor(SCREEN_UV / SCREEN_PIXEL_SIZE));
+		ivec2 cell = (px / s) * s;
+		vec2 uv = (vec2(cell) + 0.5) * SCREEN_PIXEL_SIZE;
+		// Level 0 on purpose: at a block edge uv jumps, and texture() would then
+		// read a smaller, blurred copy of the screen and draw a thin line.
+		COLOR = textureLod(screen_texture, uv, 0.0);
 	} else {
 		ivec2 size = textureSize(TEXTURE, 0);
 		ivec2 p = ivec2(floor(UV * vec2(size)));

@@ -24,20 +24,27 @@ const EFFECTS: Array[Dictionary] = [
 	{"node": "Dissolve", "title": "dissolve", "params": [
 		{"name": "progress", "kind": "float", "min": 0.0, "max": 1.0},
 		{"name": "edge_width", "kind": "float", "min": 0.0, "max": 0.5},
-		{"name": "block_size", "kind": "int", "min": 1, "max": 4},
+		{"name": "block_size", "kind": "int", "min": 1, "max": 8},
 		{"name": "seed", "kind": "int", "min": 0, "max": 9},
 	]},
 	{"node": "Pixelate", "title": "pixelate", "params": [
-		{"name": "pixel_size", "kind": "int", "min": 1, "max": 8},
+		{"name": "pixel_size", "kind": "int", "min": 1, "max": 16},
 	]},
 ]
 
 ## Uniforms the demo sets itself instead of with a control.
 const FIXED_UNIFORMS := {"pixelate": ["use_screen"]}
 
+## Layout in units of the 640x360 base size. The sprite is 64x64 at scale 2, so
+## one sprite pixel is 4 window pixels at 1280x720 and 6 at 1920x1080.
 const COLUMN_WIDTH := 128
-const SPRITE_Y := 84
-const CONTROLS_Y := 136
+const CARD_RECT := Rect2(3, 26, 122, 306)
+const CARD_COLOR := Color(0.17, 0.18, 0.26)
+const TITLE_Y := 29
+const TITLE_SIZE := 12
+const TITLE_COLOR := Color(1.0, 0.82, 0.36)
+const SPRITE_Y := 115
+const CONTROLS_Y := 188
 
 var animate := true
 var _time := 0.0
@@ -45,6 +52,7 @@ var _flash_left := 0.0
 ## Control for each "effect/uniform" key, so animation can move its slider.
 var controls := {}
 
+@onready var cards: Control = $Cards
 @onready var stage: Node2D = $Stage
 @onready var panels: Control = $Panels
 @onready var screen_pixelate: ColorRect = $ScreenPixelate/Overlay
@@ -67,13 +75,21 @@ func material_of(effect: Dictionary) -> ShaderMaterial:
 
 func _build_panel(index: int, effect: Dictionary) -> void:
 	var x := index * COLUMN_WIDTH
+	var card := ColorRect.new()
+	card.color = CARD_COLOR
+	card.position = Vector2(x, 0) + CARD_RECT.position
+	card.size = CARD_RECT.size
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cards.add_child(card)
 	var sprite := stage.get_node(effect.node) as Sprite2D
 	sprite.position = Vector2(x + COLUMN_WIDTH / 2, SPRITE_Y)
 	var title := Label.new()
 	title.text = effect.title
-	title.position = Vector2(x + 8, 28)
-	title.size = Vector2(COLUMN_WIDTH - 16, 14)
+	title.position = Vector2(x + 8, TITLE_Y)
+	title.size = Vector2(COLUMN_WIDTH - 16, 16)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", TITLE_SIZE)
+	title.add_theme_color_override("font_color", TITLE_COLOR)
 	panels.add_child(title)
 	var box := VBoxContainer.new()
 	box.position = Vector2(x + 8, CONTROLS_Y)
