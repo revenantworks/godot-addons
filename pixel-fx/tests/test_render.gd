@@ -247,9 +247,19 @@ func test_pixelate_texture_mode() -> void:
 
 func test_pixelate_screen_mode() -> void:
 	if not needs_renderer(): return
-	var src := gradient()
+	await check_screen_blocks(gradient(), 4)
+	# A block wider than 4 pixels on a detailed screen: the block edges must not
+	# pick up a blurred (mipmapped) copy of the screen.
+	var noisy := Image.create(96, 96, false, Image.FORMAT_RGBA8)
+	for y in 96:
+		for x in 96:
+			noisy.set_pixel(x, y, Color8((x * 67) % 256, (y * 91) % 256, ((x + y) * 37) % 256))
+	await check_screen_blocks(noisy, 12)
+
+
+func check_screen_blocks(src: Image, block: int) -> void:
 	var vp := SubViewport.new()
-	vp.size = Vector2i(8, 8)
+	vp.size = src.get_size()
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var sprite := Sprite2D.new()
 	sprite.texture = ImageTexture.create_from_image(src)
@@ -257,8 +267,8 @@ func test_pixelate_screen_mode() -> void:
 	vp.add_child(sprite)
 	var layer := CanvasLayer.new()
 	var overlay := ColorRect.new()
-	overlay.size = Vector2(8, 8)
-	overlay.material = shader_material(DIR + "pixelate.gdshader", {"pixel_size": 4, "use_screen": true})
+	overlay.size = Vector2(src.get_size())
+	overlay.material = shader_material(DIR + "pixelate.gdshader", {"pixel_size": block, "use_screen": true})
 	layer.add_child(overlay)
 	vp.add_child(layer)
 	tree.root.add_child(vp)
@@ -267,9 +277,9 @@ func test_pixelate_screen_mode() -> void:
 	var img := vp.get_texture().get_image()
 	img.convert(Image.FORMAT_RGBA8)
 	vp.queue_free()
-	for y in 8:
-		for x in 8:
-			check_pixel(img, x, y, src.get_pixel(x - x % 4, y - y % 4), "screen block colour")
+	for y in src.get_height():
+		for x in src.get_width():
+			check_pixel(img, x, y, src.get_pixel(x - x % block, y - y % block), "screen block colour, block size %d" % block)
 			if not failures.is_empty(): return
 
 

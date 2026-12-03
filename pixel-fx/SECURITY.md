@@ -29,7 +29,7 @@ placeholders instead of real secrets or other people's data.
 
 ## What to expect
 
-Reports are read when time allows. No reply is guaranteed, and no fix or fix date is promised.
+Reports are read when time allows. No reply or fix is guaranteed, and no response time is promised.
 This addon is free, unpaid and provided "AS IS". We credit reporters in the release notes
 unless they ask us not to.
 

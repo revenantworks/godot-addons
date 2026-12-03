@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Pixel FX Starter"
 config/description="Five free 2D shaders that keep pixel art crisp, with one demo scene."
-config/version="0.1.0"
+config/version="0.1.1"
 run/main_scene="res://demo/demo.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

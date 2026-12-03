@@ -66,8 +66,9 @@ Addons with GUT tests (`addons/<name>/tests/`) need GUT 9.x in that folder's `ad
 
 ## Art
 
-Demo art must be CC0 or your own work, credited in the addon folder. No AI-made images,
-sounds or fonts.
+Art you contribute must be CC0 or your own work, credited in the addon folder. No AI-made
+images, sounds or fonts. The Pixel FX demo sprite is the one exception: Revenantworks made it
+with AI help, and `pixel-fx/demo/art/CREDITS.md` says how.
 
 ## Commits
 
