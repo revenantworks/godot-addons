@@ -27,6 +27,10 @@ const DRAWN_FOR_MOUSE := Vector2(1280, 720)
 const BAR := 64.0
 ## The margin between the demo's panels and the window's edge.
 const EDGE := 16.0
+## The ground's grid is drawn in thin lines (a negative width): one pixel each at
+## any zoom and window size. A line one unit wide gets thinner than a pixel when
+## the view zooms out or the window scales by a fraction, and some then vanish.
+const GRID_LINE := -1.0
 ## The width the panel of hints never goes under or over.
 const TOP_NARROWEST := 280.0
 const TOP_WIDEST := 520.0
@@ -57,8 +61,8 @@ const LOOK_ACTIONS: Array[Dictionary] = [
 		"defaults": ["key:-:76", "axis+:-:2"]},
 ]
 ## The demo's menu row: Esc and the pad's B close the Settings menu. Esc also
-## pauses the game: one key in two contexts, so the two never clash. F1 opens the
-## Settings menu. The ints are KEY_ESCAPE, JOY_BUTTON_B and KEY_F1.
+## pauses the game and opens that menu: one key in two contexts, so the two never
+## clash. F1 opens it too. The ints are KEY_ESCAPE, JOY_BUTTON_B and KEY_F1.
 const MENU_ACTIONS: Array[Dictionary] = [
 	{"name": "menu_back", "group": "Menu", "label": "Back", "kind": KeybindActions.PRESSED,
 		"context": KeybindActions.CONTEXT_MENU, "defaults": ["key:-:4194305", "joy:-:1"]},
@@ -114,7 +118,7 @@ const DOES := {
 	"zoom_out": "Zooms the camera out.",  # i18n
 	"quick_save": "Saves where the square is.",  # i18n
 	"quick_load": "Puts the square back where it was saved.",  # i18n
-	"pause": "Pauses the game and opens the Controls screen.",  # i18n
+	"pause": "Pauses the game and opens the Settings menu.",  # i18n
 	"open_settings": "Opens the Settings menu.",  # i18n
 	"menu_back": "Closes the menu you are in.",  # i18n
 	"fullscreen_toggle": "Turns fullscreen on or off.",  # i18n
@@ -126,6 +130,9 @@ const MARKS_MAX := 12
 const RESERVED: Array[String] = ["key:-:4194343"]
 ## The token the "own picture" choice draws a picture of its own for (Space).
 const OWN_PICTURE_TOKEN := "key:-:32"
+## The donation page the Support Me button opens: the one link the demo has.
+## A game ships the addon, not this demo, so its players never see it.
+const SUPPORT_URL := "https://buymeacoffee.com/revenantworks"
 const WebProbe := preload("web_probe.gd")
 const DemoLook := preload("demo_look.gd")
 const DemoReadouts := preload("demo_readouts.gd")
@@ -229,6 +236,10 @@ var _cards: Array[PanelContainer] = []
 var _top_card: PanelContainer
 var _readouts_card: PanelContainer
 var _bar_card: PanelContainer
+var _demo_card: PanelContainer
+## Where the top right column starts, under the demo's own line, and where the hints start.
+var _right_top := EDGE
+var _hints_top := EDGE
 var _recolored := false
 var _fade: Tween
 var _shadow: ColorRect
@@ -434,6 +445,7 @@ func _ready() -> void:
 	readouts = DemoReadouts.new()
 	readouts.name = "Readouts"
 	_readouts_card.add_child(readouts)
+	_add_demo_card(ui)
 
 	# The Controls screen stands in the middle, over a dimmed game.
 	var dim := ColorRect.new()
@@ -494,20 +506,28 @@ func _add_pickers(ui: CanvasLayer) -> void:
 	bar.add_theme_constant_override("v_separation", DemoLook.SPACE[1])
 	card.add_child(bar)
 	# What a developer sets in code. The bar stays while a menu is open, so a change shows at once.
-	var about := Label.new()
-	about.name = "BarTitle"
-	about.text = tr("Demo")
-	bar.add_child(about)
-	var style := _picker(bar, "StylePicker", tr("Menu style"), STYLE_NAMES, controls.menu_style)
+	# Each option's tooltip says what it does and how to try it.
+	var style := _picker(bar, "StylePicker", tr("Menu style"), STYLE_NAMES, controls.menu_style, "\n".join([
+			tr("The look of the Controls screen: Text, Keycaps, Compact or Paper."),
+			tr("To try it: open Controls, then pick a look here. The screen changes at once.")]))
 	style.item_selected.connect(func(i: int) -> void:
 		controls.menu_style = style.get_item_id(i) as KeybindControls.Style
 		_dress_the_menus()
 		style.release_focus())
-	var rule := _picker(bar, "RulePicker", tr("Taken keys"), RULE_NAMES, controls.conflict_rule)
+	var rule := _picker(bar, "RulePicker", tr("Key in use"), RULE_NAMES, controls.conflict_rule, "\n".join([
+			tr("What happens when you pick a key that another action already has."),
+			tr("Move it: the new action takes the key. Swap: the two actions trade keys."),
+			tr("Refuse: nothing changes, and the screen names the action that has the key."),
+			tr("Allow both: both actions get the key."),
+			tr("To try it: open Controls, click Jump's key, then press the key Move up uses.")]))
 	rule.item_selected.connect(func(i: int) -> void:
 		controls.conflict_rule = rule.get_item_id(i) as KeybindStore.ConflictRule
 		rule.release_focus())
-	var pictures := _picker(bar, "PicturePicker", tr("Pictures"), PICTURE_NAMES, 0)
+	var pictures := _picker(bar, "PicturePicker", tr("Pictures"), PICTURE_NAMES, 0, "\n".join([
+			tr("The pictures of keys and buttons. Drawn: the addon draws them, with no image files."),
+			tr("Kenney: the pictures of Kenney's Input Prompts."),
+			tr("Own: a picture from the game. Here Space gets a gold diamond."),
+			tr("To try it: pick one and watch Jump in the hints.")]))
 	pictures.item_selected.connect(func(i: int) -> void:
 		use_pictures(pictures.get_item_id(i))
 		pictures.release_focus())
@@ -515,21 +535,23 @@ func _add_pickers(ui: CanvasLayer) -> void:
 	var staged := CheckBox.new()
 	staged.name = "ApplyToggle"
 	staged.text = tr("Wait for Apply")
-	staged.tooltip_text = tr("Off: a new key works at once. On: changes wait until you press Apply, and Discard drops them.")
+	staged.tooltip_text = "\n".join([
+			tr("Off: a new key works at once. On: changes wait until you press Apply, and Discard drops them."),
+			tr("To try it: tick it, open Controls and change a key.")])
 	staged.focus_mode = Control.FOCUS_CLICK
 	staged.toggled.connect(func(on: bool) -> void: controls.staged = on)
 	bar.add_child(staged)
-	# No caption: the two pickers read as theme and light or dark, and a narrow
-	# window keeps the bar to two rows (tooltips name them).
-	var theme_picker := _picker(bar, "ThemePicker", "", THEME_NAMES, look_theme)
-	theme_picker.tooltip_text = tr("Theme")
+	# One caption for the two pickers: the theme, then its light or dark.
+	var theme_picker := _picker(bar, "ThemePicker", tr("Theme"), THEME_NAMES, look_theme, "\n".join([
+			tr("The colours of every screen: Standard, or a set made for an eyesight or sensory need."),
+			tr("To try it: pick one. The demo changes at once.")]))
 	theme_picker.fit_to_longest_item = false  # a long name widens it only when chosen
 	theme_picker.item_selected.connect(func(i: int) -> void:
 		set_theme(theme_picker.get_item_id(i) as DemoLook.Scheme)
 		theme_picker.release_focus())
 	# Light or dark, beside the theme: every theme has both.
 	var look := _picker(bar, "LookPicker", "", LOOK_NAMES, look_mode)
-	look.tooltip_text = tr("Light or dark")
+	look.tooltip_text = tr("Light or dark colours for the theme. Auto follows your system.")
 	var own := look.get_parent()
 	look.reparent(theme_picker.get_parent())
 	own.queue_free()
@@ -538,6 +560,33 @@ func _add_pickers(ui: CanvasLayer) -> void:
 		look.release_focus())
 	card.grow_vertical = Control.GROW_DIRECTION_BEGIN  # it grows up from the bottom edge
 	card.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, EDGE)
+
+
+## The top right corner: a line that says this is the addon's demo, and the
+## demo's one link, the donation page. A pad's readouts and the touch Pause
+## button stand under it.
+func _add_demo_card(ui: CanvasLayer) -> void:
+	_demo_card = _card(ui, "DemoCard")
+	var row := HBoxContainer.new()
+	row.name = "DemoRow"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", DemoLook.SPACE[2])
+	_demo_card.add_child(row)
+	var mode := Label.new()
+	mode.name = "DemoMode"
+	mode.text = tr("Demo mode")
+	mode.theme_type_variation = &"MutedLabel"
+	mode.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # the button keeps to the right edge
+	row.add_child(mode)
+	var support := Button.new()
+	support.name = "SupportLink"
+	support.text = tr("Support Me")
+	support.tooltip_text = "\n".join([
+			tr("Opens the Buy Me a Coffee page in your browser."),
+			tr("A donation buys nothing extra: every release, fix and line of source is the same for everyone.")])
+	support.focus_mode = Control.FOCUS_CLICK
+	support.pressed.connect(open_support)
+	row.add_child(support)
 
 
 ## One of the demo's panels on the UI layer: its theme comes from set_look, and
@@ -647,8 +696,8 @@ func _place_touch(stick_side: float, button_side: float) -> void:
 	pause.anchor_bottom = 0.0
 	pause.offset_left = -EDGE - button_side
 	pause.offset_right = -EDGE
-	pause.offset_top = EDGE
-	pause.offset_bottom = EDGE + button_side
+	pause.offset_top = _right_top  # under the demo's own line
+	pause.offset_bottom = _right_top + button_side
 
 
 ## Pins `c` to the bottom left (anchor_x 0) or bottom right (1) of its parent, at
@@ -664,9 +713,17 @@ func _place(c: Control, anchor_x: float, at: Vector2, side: float) -> void:
 	c.offset_bottom = at.y + side
 
 
-func _picker(bar: Container, picker_name: String, caption: String, names: Dictionary, chosen: int) -> OptionButton:
+## Opens the donation page in the player's browser.
+func open_support() -> void:
+	OS.shell_open(SUPPORT_URL)
+
+
+## A picker on the bar with its caption before it. The tip shows on both.
+func _picker(bar: Container, picker_name: String, caption: String, names: Dictionary, chosen: int,
+		tip := "") -> OptionButton:
 	var group := HBoxContainer.new()
 	group.add_theme_constant_override("separation", DemoLook.SPACE[1])
+	group.tooltip_text = tip  # a Label lets the mouse through, so the caption shows it too
 	bar.add_child(group)
 	if caption != "":
 		var label := Label.new()
@@ -675,6 +732,7 @@ func _picker(bar: Container, picker_name: String, caption: String, names: Dictio
 		group.add_child(label)
 	var picker := OptionButton.new()
 	picker.name = picker_name
+	picker.tooltip_text = tip
 	picker.focus_mode = Control.FOCUS_CLICK
 	for id: int in names:
 		picker.add_item(tr(names[id]), id)
@@ -761,16 +819,29 @@ func _place_cards() -> void:
 	_middle.offset_bottom = -_bar_room()
 	_touch.offset_bottom = -_bar_room()
 	_readouts_card.reset_size()
+	# The demo's own line holds the top right corner; a pad's readouts and the
+	# touch Pause button keep under it.
+	# As wide as the readouts under it, so the two panels share their edges.
+	_demo_card.custom_minimum_size.x = _readouts_card.size.x if _readouts_card.visible else 0.0
+	_demo_card.reset_size()
+	var line := _demo_card.size if _demo_card.visible else Vector2.ZERO
+	_demo_card.position = Vector2(view.x - EDGE - line.x, EDGE)
+	_right_top = EDGE + (line.y + EDGE * 0.5 if _demo_card.visible else 0.0)
 	var touch := KeybindDevices.is_touch()
 	var side := 0.0
 	if _readouts_card.visible:
 		side = _readouts_card.size.x
 	elif touch:
 		side = BUTTON_SIZE  # Pause, at most this wide
-	var room := view.x - EDGE * 3.0 - side
+	# The hints stand beside that line, or under it where the window is too
+	# narrow for both (an upright phone).
+	var beside := view.x - EDGE * 3.0 - maxf(side, line.x)
+	var under := _demo_card.visible and beside < TOP_NARROWEST
+	_hints_top = _right_top if under else EDGE
+	var room := view.x - EDGE * 3.0 - side if under else beside
 	# An upright phone may be narrower than the narrowest hints: they wrap to fit.
 	_top_card.custom_minimum_size.x = clampf(room, minf(TOP_NARROWEST, room), TOP_WIDEST)
-	_top_card.position = Vector2(EDGE, EDGE)
+	_top_card.position = Vector2(EDGE, _hints_top)
 	# The stick and the buttons fill the room between the hints and the bar, as
 	# large as they are drawn when it allows. A touch screen too short for the
 	# smallest stick (a small phone held sideways) keeps the hints to a line: its
@@ -781,23 +852,35 @@ func _place_cards() -> void:
 		_tip.visible = not short
 		_prompts.visible = not short
 		high = _touch_room(view)
-	_place_touch(clampf(high, STICK_SMALLEST, STICK_SIZE), clampf(high, BUTTON_SMALLEST, BUTTON_SIZE))
-	_readouts_card.position = Vector2(view.x - EDGE - _readouts_card.size.x, EDGE)
+	var stick_side := clampf(high, STICK_SMALLEST, STICK_SIZE)
+	var button_side := clampf(minf(high, _button_room(view, stick_side)), BUTTON_SMALLEST, BUTTON_SIZE)
+	_place_touch(stick_side, button_side)
+	_readouts_card.position = Vector2(view.x - EDGE - _readouts_card.size.x, _right_top)
 	_frame_camera()
 
 
 ## The height between the hints and the touch controls' bottom margin.
 func _touch_room(view: Vector2) -> float:
 	_top_card.reset_size()
-	var hints := EDGE * 2.0 + _top_card.size.y if _top_card.visible else EDGE
+	var hints := _hints_top + EDGE + _top_card.size.y if _top_card.visible else EDGE
 	return view.y - _bar_room() - hints - TOUCH_MARGIN
+
+
+## The side a touch button may have, so that Pause, under the demo's line,
+## stays clear of Jump and Interact in the bottom right corner.
+func _button_room(view: Vector2, stick_side: float) -> float:
+	var m := TOUCH_MARGIN
+	var column := view.y - _bar_room() - _right_top - m * 2.0
+	# Interact stands above Jump where the window has no room beside the stick.
+	var beside := m * 3.5 + stick_side + BUTTON_SMALLEST * 2.0 <= view.x
+	return column / (2.0 if beside else 3.0)
 
 
 ## The camera puts the square's start in the middle of the open ground between
 ## the hints and the bar, not under a panel.
 func _frame_camera() -> void:
 	var view := get_viewport().get_visible_rect().size
-	var top := EDGE * 2.0 + (_top_card.size.y if _top_card.visible else 0.0)
+	var top := _hints_top + EDGE + _top_card.size.y if _top_card.visible else EDGE * 2.0
 	var bottom := view.y - _bar_room()
 	var below := ((top + bottom) / 2.0 - view.y / 2.0) if bottom > top else 0.0
 	camera.offset = Vector2(0.0, -below / camera.zoom.y)
@@ -820,8 +903,8 @@ func _bar_room_shown() -> float:
 func _draw() -> void:
 	var grid: Color = DemoLook.palette_for(look_theme, dark).border
 	for i in range(-50, 51):
-		draw_line(Vector2(i, -50) * TILE, Vector2(i, 50) * TILE, grid, 1.0)
-		draw_line(Vector2(-50, i) * TILE, Vector2(50, i) * TILE, grid, 1.0)
+		draw_line(Vector2(i, -50) * TILE, Vector2(i, 50) * TILE, grid, GRID_LINE)
+		draw_line(Vector2(-50, i) * TILE, Vector2(50, i) * TILE, grid, GRID_LINE)
 
 
 ## A pad plugged in becomes the device in use; when that pad goes, the keyboard
@@ -934,7 +1017,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if controls.is_capturing() or wizard != null or setup != null:
 		return
 	if settings_menu != null:
-		if event.is_action_pressed("menu_back", false, true) or KeybindSettings.is_pad_back(event):
+		# Esc closes it in the menu itself; the pad's Back and its Start do here.
+		if event.is_action_pressed("menu_back", false, true) or KeybindSettings.is_pad_back(event) \
+				or event.is_action_pressed("pause", false, true):
 			close_settings()
 			get_viewport().set_input_as_handled()
 		return
@@ -947,7 +1032,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if controls.visible:
 			_close_controls()
 		else:
-			_open_controls()
+			open_settings()
 		get_viewport().set_input_as_handled()
 		return
 	if controls.visible:
@@ -996,7 +1081,7 @@ func _read_touch_buttons() -> void:
 		match action:
 			"pause":
 				if not _is_open():
-					_open_controls()
+					open_settings()
 			"jump":
 				if not _is_open():
 					_hop = HOP_SECONDS
@@ -1028,8 +1113,14 @@ func _dress_the_menus() -> void:
 	controls.theme = menu_theme()
 
 
-## The Settings menu: Audio, Video and Accessibility, saved in the demo's file.
-## The Controls screen has its own key, so the menu leaves its tab out.
+## Whether the Settings menu offers Quit: where the demo has a window of its own
+## to close, so not in a browser tab and not on a phone or a tablet.
+var offers_quit := not (OS.has_feature("web") or OS.has_feature("mobile"))
+
+
+## The Settings menu, the demo's pause menu: Video, Audio and Accessibility,
+## saved in the demo's file. The Controls screen is a screen of its own here, so
+## the menu leaves its tab out and has a button that leads there.
 func open_settings() -> void:
 	if settings_menu != null or controls.visible:
 		return
@@ -1038,13 +1129,34 @@ func open_settings() -> void:
 	settings_menu.save_path = SAVE_PATH
 	settings_menu.show_controls = false
 	settings_menu.show_subtitles = true
+	settings_menu.game_fits_window = true  # _fit_controls multiplies the fit by the UI size
 	# The menu wears the Controls screen's style, so the two read as one game's.
 	settings_menu.theme = KeybindControls.STYLE_THEMES.get(controls.menu_style)
 	settings_menu.closed.connect(close_settings)
 	_middle.add_child(settings_menu)
+	# The game's own buttons on the menu's bottom row (add_button).
+	var to_controls := settings_menu.add_button("Controls")  # i18n: a Button translates its own text
+	to_controls.name = "ToControls"
+	to_controls.pressed.connect(func() -> void:
+		close_settings()
+		_open_controls())
+	if offers_quit:
+		var quit := settings_menu.add_button("Quit")  # i18n
+		quit.name = "Quit"
+		quit.tooltip_text = tr("Closes the demo.")
+		quit.pressed.connect(quit_demo)
 	_fit_controls()
 	get_tree().paused = true
 	_overlay_changed()
+	# A pad or the keys move a focus only once something has it (the README's own example).
+	if not KeybindDevices.is_touch():
+		settings_menu.grab_first_focus()
+
+
+## Quits the demo. Its screens leave the tree on the way out, so a UI size that
+## still waits for Keep goes back first.
+func quit_demo() -> void:
+	get_tree().quit()
 
 
 func close_settings() -> void:
@@ -1130,6 +1242,7 @@ func _overlay_changed() -> void:
 	_dim.visible = open
 	_top.visible = not open
 	_top_card.visible = not open
+	_demo_card.visible = not open
 	_readouts_card.visible = not open and not KeybindDevices.is_touch()
 	_show_for_device()
 	_touch.visible = not open
@@ -1138,21 +1251,20 @@ func _overlay_changed() -> void:
 	if _fade != null:
 		_fade.kill()
 		_fade = null
-	for card in [_top_card, _readouts_card]:
+	for card in [_top_card, _readouts_card, _demo_card]:
 		card.modulate.a = 1.0
 	if open or KeybindSettings.reduced_motion() or not is_inside_tree():
 		return
-	_top_card.modulate.a = 0.0
-	_readouts_card.modulate.a = 0.0
 	_fade = create_tween().set_parallel()
-	for card in [_top_card, _readouts_card]:
+	for card in [_top_card, _readouts_card, _demo_card]:
+		card.modulate.a = 0.0
 		_fade.tween_property(card, "modulate:a", 1.0, FADE_SECONDS)
 
 
 ## A panel's contents grew or shrank (a toast, the readouts' pad state): it
 ## takes their size again.
 func _keep_cards_fitted() -> void:
-	for card: PanelContainer in [_top_card, _readouts_card, _bar_card]:
+	for card: PanelContainer in [_top_card, _readouts_card, _bar_card, _demo_card]:
 		if card.visible and card.size.y != card.get_combined_minimum_size().y:
 			_fit_controls()
 			return

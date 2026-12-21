@@ -266,6 +266,6 @@ func test_every_word_of_the_settings_menu_changes_with_the_language() -> void:
 		await wait_process_frames(1)
 		_assert_all_marked(m, "tab %d" % tab)
 	TranslationServer.set_locale("en")
-	assert_eq(tabs.get_tab_title(0), "Audio")
+	assert_eq(tabs.get_tab_title(0), "Video")
 	TranslationServer.set_locale("eo")
-	assert_eq(tabs.get_tab_title(0), "«Audio»")
+	assert_eq(tabs.get_tab_title(0), "«Video»")

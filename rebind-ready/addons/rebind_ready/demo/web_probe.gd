@@ -28,6 +28,7 @@ static func snapshot(demo: Node) -> Dictionary:
 		"hopping": float(demo.get("_hop")) > 0.0,
 		"color": body.color.to_html(false),
 		"controls_open": controls.visible,
+		"settings_open": demo.get("settings_menu") != null,
 		"paused": demo.get_tree().paused,
 		"device": device.text,
 		"kind": KINDS.get(KeybindDevices.kind, "keyboard"),
