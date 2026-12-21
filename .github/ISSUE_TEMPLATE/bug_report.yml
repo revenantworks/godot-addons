@@ -1,0 +1,85 @@
+name: Bug report
+description: An addon, its demo, a tool or a test does not work as written.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please don't paste secrets, real names, personal paths or email
+        addresses. Placeholders such as `<name>` and `~/path/to/file` work fine.
+        Found a security problem? Use the private form linked on the issue chooser instead.
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Addon
+      options:
+        - Rebind Ready
+        - Something else in this repository
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Part
+      description: The script, demo, tool, test or doc that misbehaves.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: The release or commit you used.
+      placeholder: "for example: 1.0.0"
+  - type: input
+    id: godot
+    attributes:
+      label: Godot version
+      description: From Help, About, or `godot --version`.
+      placeholder: "for example: 4.7.2.stable"
+    validations:
+      required: true
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Renderer
+      options:
+        - Compatibility (OpenGL)
+        - Forward+ (Vulkan, D3D12 or Metal)
+        - Mobile
+        - Web export
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and GPU
+      placeholder: "for example: Windows 11, NVIDIA RTX 3060"
+  - type: input
+    id: controls
+    attributes:
+      label: Keyboard layout or gamepad
+      description: For Rebind Ready, or when a key or a button is part of the problem.
+      placeholder: "for example: German QWERTZ, or Xbox controller over USB"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Say what you did, what you expected, and what you saw instead. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed personal data (names, paths, emails, keys) from this report.
+          required: true

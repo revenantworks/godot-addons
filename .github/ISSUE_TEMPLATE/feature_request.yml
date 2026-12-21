@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a change to an addon, its demo or its docs.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Please don't paste secrets, real names, personal paths or email
+        addresses. A placeholder such as `<name>` works fine.
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Addon
+      options:
+        - Rebind Ready
+        - Something else in this repository
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Part
+      description: The script, screen, demo or doc this change is for.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What can you not do today, or what is hard?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal
+      description: What should change? Give an example or a reference image if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed personal data (names, paths, emails, keys) from this request.
+          required: true

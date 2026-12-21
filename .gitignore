@@ -1,0 +1,23 @@
+# Godot generated cache
+.godot/
+# Screenshot tool output that is not kept
+/tools/out/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+.*.swp
+.idea/
+.vscode/
+
+# Python scratch from the PII scanner
+__pycache__/
+*.pyc
+
+# Local environment
+.env
+*.log
+# Godot writes these on first open; the addon ships its pictures without them.
+rebind-ready/addons/rebind_ready/prompts/kenney/*.import

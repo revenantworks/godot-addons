@@ -1,0 +1,8 @@
+# Godot 4 cache and local build output.
+.godot/
+export/
+builds/
+*.tmp
+tools/out/
+# A local GUT copy so the editor loads the tests; release.ps1 copies its own pinned GUT for test runs.
+addons/gut/

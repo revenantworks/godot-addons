@@ -1,0 +1,37 @@
+# NOT LEGAL ADVICE. Provenance card from the release kit (R5 2.9 and the AI rules).
+# One card per product, at the product root. release_check.py reads it; disclose.py writes the
+# store disclosure text from it. Filled by Claude on 2026-12-07 from the repo's records. The
+# owner's fields are release_date and no_imitation's attested_by and date: Claude never fills
+# them. The owner signs with build/tools/release/sign_provenance.py on release day. They were
+# cleared on 2026-12-14: the card carried a 2026-12-07 signature from before the launch moved,
+# and the addon has changed since (the Kenney prompt pictures came on 2026-12-08).
+product: "Rebind Ready"
+version: "1.0.0"
+type: free-code             # free-code | paid-code | free-assets | paid-assets
+release_date: 2026-12-21
+stores: [github, itch]      # any of: itch, steam, gumroad, github
+scanner: false              # true for a tool that finds personal data (needs the no-guarantee block)
+store_copy: []              # files a buyer reads besides README.md and store/*.md
+ai:
+  used: true                # any AI-made code, text, art, sound or voice in the product
+  content: [code, text]     # the button prompts and the demo art are drawn by the code; the optional Kenney pictures are Kenney's own CC0 work; no image model was used
+  human_edits: "the owner chose what it does, tried it with a real gamepad and reviewed it before release"
+uses:                       # every model, tool, asset source or library used; each id is in the register
+  - id: claude-anthropic
+    for: code (addon, demo scene, tests), text (README, guide, changelog, store copy); the prompt glyphs are drawn by this code at run time
+    ships: false
+  - id: godot-engine
+    for: running the demo and the tests on Godot 4.5.2, 4.6.3 and 4.7.2, and taking the store pictures from the demo scene
+    ships: false
+  - id: gut
+    for: the test runner; release.ps1 copies it in for the test run, and it is not in the download
+    ships: false
+  - id: kenney-cc0
+    for: Kenney's Input Prompts pictures (CC0), an optional prompt style in addons/rebind_ready/prompts/kenney; the drawn prompts stay the default
+    ships: true
+assets: []                  # no AI-made image, sound or other media file ships
+no_imitation:
+  attested_by: "owner"
+  date: 2026-12-21
+  statement: "No living artist, studio or character IP was named in a prompt or imitated."
+  allow: [Nintendo]         # nominative use only: the README's Limits line says which names a Nintendo pad shows

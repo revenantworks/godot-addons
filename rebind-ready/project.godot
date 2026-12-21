@@ -1,0 +1,17 @@
+; Engine configuration file.
+; This project exists to run the Rebind Ready demo. It is not part of the download
+; (see .gitattributes): the Asset Library and itch.io zip carry addons/rebind_ready/ only.
+
+config_version=5
+
+[application]
+
+config/name="Rebind Ready"
+config/description="Demo project for the Rebind Ready plugin."
+run/main_scene="res://addons/rebind_ready/demo/demo.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

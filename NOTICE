@@ -1,0 +1,12 @@
+Revenantworks Godot addons
+Copyright 2026 Revenantworks
+
+This repository holds free Godot addons, one folder each. Each folder carries its own LICENSE
+and NOTICE (inside addons/<name>/ as well); keep that addon's NOTICE file (or its text) when
+you redistribute it, as section 4 of the Apache License 2.0 asks. Everything here is licensed
+under the Apache License, Version 2.0 (see LICENSE) unless a folder says otherwise.
+
+Third-party material is credited in the NOTICE file of the addon folder that holds it.
+
+tools/pii_scan.py and tools/pii/ come from revenantworks/claude-skills, Copyright 2026
+Revenantworks, Apache-2.0.

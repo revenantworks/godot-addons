@@ -1,0 +1,2123 @@
+# Rebind Ready: the texts a player reads, for translators.
+# Copy this file to <language>.po (de.po, fr.po), fill in each msgstr, and add the .po file in
+# Project Settings > Localization > Translations. Written by tools/make_pot.py.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Rebind Ready\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
+msgid "Actions"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Allow both"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Auto"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Back"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
+msgid "Camera"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Changes the square's colour."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Closes the menu you are in."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Colour blindness (safe colours)"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Compact"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Controls"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Dark"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Dash"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Debug: position %s, zoom %.2f"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Demo"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Drawn"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Drop a mark"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Drops a mark on the ground."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "First setup"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
+msgid "Fullscreen"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
+msgid "Game"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Generic pad"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Kenney"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Keyboard and mouse"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Keycaps"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Light"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Light or dark"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Look down"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Look left"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Look right"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Look up"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Low vision (high contrast)"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Makes the square go faster while held."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Makes the square hop."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Map my buttons"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
+msgid "Menu"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Menu style"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Move it"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
+msgid "Movement"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Moves the square down."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Moves the square left."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Moves the square right."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Moves the square up."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "No colour vision (greyscale)"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Nothing saved yet"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Off: a new key works at once. On: changes wait until you press Apply, and Discard drops them."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Online, this frame would send %d bytes."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Opens the Settings menu."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Own"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Paper"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Pauses the game and opens the Controls screen."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Pictures"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "PlayStation pad"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Position loaded"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Position saved"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Puts the square back where it was saved."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Refuse"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Saves where the square is."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Sensory sensitivity (low stimulus)"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Settings"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Shows or hides the developer's overlay."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Spin"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Spins the square."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Squashes the square low."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Standard"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Steam Deck"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Swap"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Swings at the air beside the square."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Switch pad"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Taken keys"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Text"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Theme"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Touch screen"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Try [action=jump] to jump and [action=interact] to change colour."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Turns fullscreen on or off."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Turns the square to face down."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Turns the square to face left."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Turns the square to face right."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Turns the square to face up."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Wait for Apply"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Windowed"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Xbox pad"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Zooms the camera in."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Zooms the camera out."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "attack"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "crouch"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "dash"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "debug_overlay"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "fullscreen_toggle"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "interact"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "jump"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "look_down"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "look_left"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "look_right"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "look_up"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "mark"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "menu_back"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "move_down"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "move_left"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "move_right"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "move_up"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "open_settings"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "pause"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "quick_load"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "quick_save"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "spin"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "unbound"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "zoom_in"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "zoom_out"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd
+msgid "Gyro"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd
+msgid "Gyro off"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "LT"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd res://addons/rebind_ready/keybind_controls.gd
+msgid "Left stick"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd
+msgid "No motion sensors"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd
+msgid "Past the line counts as a press"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd
+msgid "Press any gamepad button to see your sticks and triggers here."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "RT"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo_readouts.gd res://addons/rebind_ready/keybind_controls.gd
+msgid "Right stick"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "%s can't use %s. The game needs that one."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "A"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Alt+"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Attack"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Axis %d +"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Axis %d -"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "B"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Bottom Button"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Button %d"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Capture"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Circle"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Cross"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Crouch"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Ctrl+"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "D-pad Down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "D-pad Left"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "D-pad Right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "D-pad Up"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Debug overlay"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_store.gd
+msgid "Default"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Developer"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Everywhere"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Extra Button"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Gameplay"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Guide"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Home"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Interact"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Jump"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "L"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "L1"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "L2"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "L3"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "L4"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "L5"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "LB"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Button"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Mouse"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Shoulder"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Stick Down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Stick Left"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Stick Press"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Stick Right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Stick Up"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left Trigger"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left hand"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Left-hand pad"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Meta+"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Mic"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Middle Mouse"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Minus"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Mouse %d"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Mouse 4"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Mouse 5"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Move down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Move left"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Move right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Move up"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad *"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad +"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad -"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad ."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad /"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 0"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 1"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 2"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 3"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 4"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 5"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 6"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 7"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 8"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad 9"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Numpad Enter"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Options"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "P1"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "P2"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "P3"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "P4"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "PS"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Paddle 1"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Paddle 2"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Paddle 3"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Paddle 4"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Pause menu"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Plus"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Quick Access"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Quick load"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Quick save"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "R"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "R1"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "R2"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "R3"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "R4"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "R5"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "RB"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Button"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Mouse"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Shoulder"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Stick Down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Stick Left"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Stick Press"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Stick Right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Stick Up"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right Trigger"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right hand"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Right-hand pad"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Select"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Share"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Shift+"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Southpaw"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Square"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Start"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Steam"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "There's no free button for %s on that side of the pad."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Top Button"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Touchpad"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Triangle"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "View"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Wheel Down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Wheel Left"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Wheel Right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Wheel Up"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "X"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "Y"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "ZL"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd res://addons/rebind_ready/keybind_prompt.gd
+msgid "ZR"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Zoom in"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_actions.gd
+msgid "Zoom out"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_axes.gd
+msgid "Digital"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_axes.gd
+msgid "Dynamic"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_axes.gd
+msgid "Exponential"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_axes.gd
+msgid "Linear"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s (locked)"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s (unbound)"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s and %s swapped %s and %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s can't be changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s cancels too."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s copy"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s doesn't fit this slot of %s:"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "%s is already used for %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s is back to its default key."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s is now %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s is used for %s, and that one can't be changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s mode: %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s moved from %s to %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s needs at least one gamepad button, so nothing changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s needs at least one key or mouse button, so nothing changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s no longer uses %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s now works for %s and %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s, bound to %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s, bound to %s, changed"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s, bound to %s, locked"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s, live position"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "%s: Player %d"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "+"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Add a binding"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Add a key or button for %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Aim by turning and tilting the pad."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "All your controls are back to their defaults."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Apply"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Basic has what most players need. Moderate adds speed, dead zones, rumble and gyro. Advanced shows everything."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Boost +%d%%"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Boost off"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Calibrate"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Cancelled. %s hasn't changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Changes dropped. You have your old keys back."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Click to change it. Right-click to remove it, or press Delete, or %s on a pad."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Close"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Controls view"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Copied. Send the code to a friend and they can use your keys."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Copy"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Copy code"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Dead zone %d%%"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_letters.gd
+msgid "Delete"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Discard"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Done. You're using the keys from that code."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Done. Your new keys are in use."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Drag the touch controls to where your thumbs rest, and make them bigger or smaller."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Finish"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Flips this direction."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Gyro aim"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Gyro calibrated."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Gyro feel"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Gyro, left/right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Gyro, up/down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Here are the keys from that code. Press Apply to use them."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Hold"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Hold to aim"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Hold to pause"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Hold: keep the key down to keep it going."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How a push turns into speed. Exponential slows small pushes for fine aim. Dynamic eases in and out. Digital treats any push as a full one."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How close to the edge counts as a full push. Raise it if you never reach full speed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How far the stick moves before the game reacts. Raise it if your stick drifts."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How far the trigger moves before the game notices."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How far you pull the trigger before it counts as a press. Lower it for a lighter pull."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How fast this moves. 1.0 is the game's own speed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How fast this turns. 1.0 is the game's own speed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How fast you look around while aiming down the sights, with the stick or the mouse. 1.0 is your normal speed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How long the boost takes to reach full speed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How long you hold the stick all the way over before the boost starts."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "How strong the curve is. Only Exponential and Dynamic use it."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Invert"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_first_run.gd
+msgid "Keep my keys"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Left stick response"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Left trigger"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Look and sticks"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Look stick, left/right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Look stick, up/down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Mouse, left/right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Mouse, up/down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Move and resize"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Move stick, left/right"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Move stick, up/down"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "New from preset: %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "New name"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "No profile has that name."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Nothing matches that search."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Nothing pressed. %s hasn't changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Off: you only see the keys for what you used last, keyboard and mouse or gamepad."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "On"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Outer %d%%"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Pad layout"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Paste code"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Player space"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Press a key or button..."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Press at %d%%"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Press the new key or button for %s, or Esc to cancel."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Profile"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Profile deleted: %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Profile renamed: %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Put the pad down and leave it still for a moment. This stops your aim from drifting."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Put the pad down, leave it still, then press Finish."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Puts all the touch controls back where they started."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Ramp %.2f s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Rename"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Reset"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Reset %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Reset all"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Reset all your controls? This replaces every key you picked."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_touch_editor.gd
+msgid "Reset layout"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Right stick response"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Right trigger"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Scope %.2fx"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Scope speed"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Search the controls"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Show every device"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Smooths out shaky hands. Anything slower than this fades away."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Speed %.1f"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Steady %.1f°/s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Steady off"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Steer (local roll)"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Strength %d%%"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swap bumpers"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swap buttons"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swap sticks: %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swap triggers"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swaps the left and right bumpers and everything on them."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swaps the left and right sticks and everything on them. While aiming: only while you aim."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Swaps the left and right triggers and everything on them."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "The profile couldn't be saved. Your keys haven't changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Toggle"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Toggle: press once to start, press again to stop."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Touch layout"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Touch layout back to normal."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Touch layout kept."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Touch layout unchanged."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Turn (local yaw)"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Turn boost"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Turns faster while you hold the look stick all the way to the side. 0 is off."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Type a name first."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Undo"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Undone."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Use Esc for %s? Press Enter to use it, or Esc again to cancel."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Wait %.2f s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Waiting %d more seconds."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "What holding the gyro button does."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Which way you turn the pad to aim left and right. Player space works however you hold it."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "World space"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Yes, reset all"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "You already have a profile with that name."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "You can't use %s here."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "You need at least one profile, so this one stays."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "You're using %s now."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Your change works, but it can't be saved. Your settings file is from a newer version of the game."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Your change works, but it isn't saved yet. Trying again."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Your gamepad has no motion sensors, or none is connected."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Your keys are saved."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "Your stick, live. A hollow dot means the push is still in the dead zone."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "it only takes a stick or a trigger."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "it only takes gamepad buttons."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_controls.gd
+msgid "it only takes keys and mouse buttons."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Button prompts"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd
+msgid "Controls preset"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_letters.gd res://addons/rebind_ready/keybind_touch_editor.gd
+msgid "Done"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Generic"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "PlayStation"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd
+msgid "Set up your controls"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Skip"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Switch"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Text size"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Xbox"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_layout.gd
+msgid "Always"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_layout.gd res://addons/rebind_ready/keybind_motor.gd res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Off"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_layout.gd
+msgid "While aiming"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_letters.gd
+msgid "Space"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_motor.gd
+msgid "Full"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_motor.gd
+msgid "Some"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_rich_text.gd
+msgid "Not bound"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "%d a second"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "%d frames a second"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "%d ms"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "%d x %d"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "%d%%"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Accessibility"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Audio"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Borderless fullscreen"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Double tap window"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Exclusive fullscreen"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Fast menu holds"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "For when fast presses, held buttons or fine stick moves are hard. Some and Full make button mashing, holding, dead zones and triggers easier. Off puts them back."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Frame cap"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "High contrast"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Hold time"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "How long you hold a button before it counts as a long press."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "How quickly you press again for it to count as a double tap."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Ignores a second press that comes this soon after the first. Good for shaky hands."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Keep"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Keep this size? It changes back in %d seconds."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Language"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Long presses and double taps"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Mash events"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Motor assists"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Mute"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "No cap"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Off: one normal press does it instead, for buttons that have no other job."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Reduced motion"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Repeat filter"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Resolution"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Revert"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Rumble"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Screen reader"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Subtitle background"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Subtitle size"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Subtitles"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Swap confirm and back"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Tap"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Tap: press again and again. Hold: just hold the button. Auto: it does it for you."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Test rumble"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "This is what a subtitle looks like."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Turbo"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Turbo rate"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "UI size"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Video"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Vsync"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "While held"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "While held: it repeats as long as you hold the button. Auto: press once to start, press again to stop."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "Window mode"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_settings_menu.gd
+msgid "You only need a short hold in menus, like crafting or buying."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "%s has no key yet, because %s is used for %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "Another copy of the game changed your keys too. Have a quick look at them."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "Another program is using the file with your keys. We'll save when it's free."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "Something else already uses that key."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "That code doesn't work. Check for a typo or a missing piece."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "That code is from a newer version of the game."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "That isn't a controls code."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "That key can't be changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "That's the most keys this action can have."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "The game needs that key, so you can't use it."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "The last save didn't finish. Have a quick look at your keys."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "We couldn't read your saved keys, so you have the last good ones. Your latest change may be missing."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "We couldn't read your saved keys, so you're back to the defaults."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "Your controls are back to the defaults. Your old keys are safe in a backup."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "Your keys are from a newer version of the game. They're safe, but new changes won't be saved."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_store.gd
+msgid "Your keys were changed outside the game. Have a quick look at them."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_tiers.gd
+msgid "Advanced"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_tiers.gd
+msgid "Basic"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_tiers.gd
+msgid "Moderate"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_touch_editor.gd res://addons/rebind_ready/keybind_wizard.gd
+msgid "Cancel"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_touch_editor.gd
+msgid "Drag a control to move it. Drag its corner, or pinch, to resize it."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "%s: %s, was %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "All set. Your new controls are in use."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Another name"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Cancelled. Nothing changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Choices for %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Give it a name, then press Done."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Here's what changed. Keep it?"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "It switches on by itself when you connect this kind of pad."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Keep going"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "My keys"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "My pad"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Nothing changed."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Pick another"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Pick another."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Press %s again to leave Map my buttons."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Press %s for more choices, one of them uses it for this step."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Press a button, stick or trigger for %s.\nRight now it's %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Press a key or mouse button for %s.\nRight now it's %s."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Replace"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Saved as %s. You're using it now."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Step %d of %d"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Swap: %s gets %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Take it from %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "That's not your gamepad. Press a button, or push a stick or trigger."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "That's your gamepad. Press a key or a mouse button."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "This is the first step."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Use %s for %s"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "You already have a profile called %s. Replace it?"
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "Your controls are back to how they were."
+msgstr ""
+
+#: res://addons/rebind_ready/keybind_wizard.gd
+msgid "nothing"
+msgstr ""
