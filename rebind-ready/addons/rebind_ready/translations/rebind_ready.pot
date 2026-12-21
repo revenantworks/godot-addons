@@ -10,12 +10,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8-bit\n"
 
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "A donation buys nothing extra: every release, fix and line of source is the same for everyone."
+msgstr ""
+
 #: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
 msgid "Actions"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
 msgid "Allow both"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Allow both: both actions get the key."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_first_run.gd res://addons/rebind_ready/keybind_settings_menu.gd
@@ -32,6 +40,10 @@ msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
 msgid "Changes the square's colour."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Closes the demo."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
@@ -63,7 +75,7 @@ msgid "Debug: position %s, zoom %.2f"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
-msgid "Demo"
+msgid "Demo mode"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
@@ -99,6 +111,14 @@ msgid "Kenney"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
+msgid "Kenney: the pictures of Kenney's Input Prompts."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Key in use"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
 msgid "Keyboard and mouse"
 msgstr ""
 
@@ -111,7 +131,7 @@ msgid "Light"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
-msgid "Light or dark"
+msgid "Light or dark colours for the theme. Auto follows your system."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
@@ -158,6 +178,10 @@ msgstr ""
 msgid "Move it"
 msgstr ""
 
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Move it: the new action takes the key. Swap: the two actions trade keys."
+msgstr ""
+
 #: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_actions.gd
 msgid "Movement"
 msgstr ""
@@ -195,6 +219,10 @@ msgid "Online, this frame would send %d bytes."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
+msgid "Opens the Buy Me a Coffee page in your browser."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
 msgid "Opens the Settings menu."
 msgstr ""
 
@@ -203,11 +231,15 @@ msgid "Own"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
+msgid "Own: a picture from the game. Here Space gets a gold diamond."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
 msgid "Paper"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
-msgid "Pauses the game and opens the Controls screen."
+msgid "Pauses the game and opens the Settings menu."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
@@ -231,7 +263,15 @@ msgid "Puts the square back where it was saved."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
+msgid "Quit"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
 msgid "Refuse"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "Refuse: nothing changes, and the screen names the action that has the key."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
@@ -271,6 +311,10 @@ msgid "Steam Deck"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
+msgid "Support Me"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
 msgid "Swap"
 msgstr ""
 
@@ -283,15 +327,43 @@ msgid "Switch pad"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
-msgid "Taken keys"
-msgstr ""
-
-#: res://addons/rebind_ready/demo/demo.gd
 msgid "Text"
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
+msgid "The colours of every screen: Standard, or a set made for an eyesight or sensory need."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "The look of the Controls screen: Text, Keycaps, Compact or Paper."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "The pictures of keys and buttons. Drawn: the addon draws them, with no image files."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
 msgid "Theme"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "To try it: open Controls, click Jump's key, then press the key Move up uses."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "To try it: open Controls, then pick a look here. The screen changes at once."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "To try it: pick one and watch Jump in the hints."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "To try it: pick one. The demo changes at once."
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "To try it: tick it, open Controls and change a key."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
@@ -324,6 +396,10 @@ msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd
 msgid "Wait for Apply"
+msgstr ""
+
+#: res://addons/rebind_ready/demo/demo.gd
+msgid "What happens when you pick a key that another action already has."
 msgstr ""
 
 #: res://addons/rebind_ready/demo/demo.gd res://addons/rebind_ready/keybind_settings_menu.gd

@@ -49,7 +49,7 @@ VERSIONS = ["4.5", "4.6", "4.7", "4.8"]
 SOON: list[str] = []
 PARTS = ["tests", "damage", "kill", "lock", "quit", "strict"]
 # The totals a run must reach, never less and never more. A new test changes them here.
-SCRIPTS, TESTS = 46, 911
+SCRIPTS, TESTS = 46, 927
 MARKERS = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|Failed to load script")
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 

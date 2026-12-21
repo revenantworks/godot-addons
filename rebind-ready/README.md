@@ -166,7 +166,7 @@ invert, speed and dead zones (see
 To see the demo, open `addons/rebind_ready/demo/demo.tscn` in your project's editor and press F6.
 From a clone of the GitHub repo you can also open the `rebind-ready` folder as a project of its own.
 WASD, the arrows or the left stick move, I J K L or
-the right stick turn the square to face that way, Space or A jumps, E or X recolours, the wheel zooms, Esc or Start opens the Controls screen.
+the right stick turn the square to face that way, Space or A jumps, E or X recolours, the wheel zooms, Esc or Start opens the Settings menu, where Controls leads to the Controls screen and Quit closes the demo.
 Each press names itself for a moment: the key or button, its action and what it does. F1 or
 the Settings button opens the Settings menu, C crouches, Q and Space together spin, and a second
 pad joins as player 2; every feature in the guide has something to try in the demo. Every kind

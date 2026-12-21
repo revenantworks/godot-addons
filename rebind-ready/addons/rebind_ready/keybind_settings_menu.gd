@@ -5,7 +5,8 @@ extends PanelContainer
 ## size, reduced motion, high contrast, screen reader, language) and Controls (the
 ## KeybindControls screen). Each change takes effect at once and is saved to the
 ## same file as the keys. A new window size asks first: Keep saves it, and with
-## no answer the old size comes back after keep_seconds.
+## no answer the old size comes back after keep_seconds. A new UI size asks the
+## same way and waits scale_keep_seconds; the screen eases to it.
 ##
 ## Every tab is optional: a game that wants only Controls turns the other three
 ## off, and the tab bar goes away when one tab is left. The window size, high
@@ -24,7 +25,8 @@ signal settings_changed
 ## the Controls tab.
 signal closed
 
-enum Tab { AUDIO, VIDEO, ACCESSIBILITY, CONTROLS }
+## The tabs, in the order they stand: Video first.
+enum Tab { VIDEO, AUDIO, ACCESSIBILITY, CONTROLS }
 
 const SMALLEST := Vector2(600, 400)
 
@@ -82,6 +84,16 @@ const SMALLEST := Vector2(600, 400)
 		_show_rows()
 ## The seconds a new window size waits for Keep before the old one comes back.
 @export_range(1, 60) var keep_seconds: int = 10
+## The seconds a new UI size waits for Keep before the old one comes back.
+@export_range(1, 120) var scale_keep_seconds: int = 30
+## The seconds the screen takes to reach a new UI size. 0 changes it at once, and
+## so does Reduced motion.
+@export_range(0.0, 1.0, 0.05) var scale_ease_seconds: float = 0.25
+## On when your game already fits its screens to the window and multiplies that
+## fit by KeybindSettings.chosen_scale(), as the demo does. The UI size row then
+## starts at the player's own choice (100% until they make one), where it would
+## start at the window's scale. Set it before the menu enters the tree.
+@export var game_fits_window: bool = false
 ## The buses the Audio tab shows; empty is every bus of your layout.
 @export var buses: PackedStringArray = []
 ## The words shown for a bus, by bus name ({"Master": "Main volume"}); a bus
@@ -92,6 +104,8 @@ const SMALLEST := Vector2(600, 400)
 var _tabs: TabContainer
 var _heading: Label
 var _close: Button
+var _own_buttons: Array[Button] = []
+var _own_gap: Control
 var _controls: KeybindControls
 var _base_font_size := 0
 ## Each label to retext, with its words: [[Label or Button, words], ...].
@@ -138,6 +152,24 @@ var speech: KeybindSpeech
 var _keep_settings := {}
 var _kept_item := -1
 var _keep_window := Vector2i()
+## The window's scale from before the first try, and the UI size last kept.
+var _keep_factor := 1.0
+var _kept_scale := 1.0
+## The UI size on the screen, kept or still waiting for Keep.
+var _tried_scale := 1.0
+## Whether a window size is among what waits for Keep.
+var _size_tried := false
+## The row that asked last; the focus goes back to it.
+var _keep_from: Control
+## A slider under the pointer holds its change until it is let go.
+var _scale_dragging := false
+## The ease to a new UI size: where it runs from and to, the seconds left, and
+## what follows when it arrives.
+var _easing := false
+var _ease_from := 1.0
+var _ease_to := 1.0
+var _ease_left := 0.0
+var _ease_done := Callable()
 ## Your own theme, kept so the text size and high contrast build on it.
 var _base_theme: Theme
 var _volume := {}
@@ -169,15 +201,24 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and _tabs != null:
 		_retext()
+	elif what == NOTIFICATION_PREDELETE:
+		# A button asked for before the menu entered the tree has no parent yet:
+		# a menu dropped unshown takes it along.
+		for b in _own_buttons:
+			if is_instance_valid(b) and b.get_parent() == null:
+				b.free()
 
 
 func _process(delta: float) -> void:
 	_tick_keep(delta)
+	_tick_ease(delta)
 
 
 func _exit_tree() -> void:
+	_scale_dragging = false
+	_finish_ease()
 	if _keep_box != null and _keep_box.visible:
-		_revert_size(false)
+		_revert_size(false, true)
 
 
 ## Godot's own ui_accept has no pad button, so the pad's confirm button (the
@@ -225,10 +266,38 @@ func open_tab(tab: Tab) -> void:
 ## The tabs the player can open, as Tab values.
 func shown_tabs() -> Array[Tab]:
 	var out: Array[Tab] = []
-	for t: Tab in [Tab.AUDIO, Tab.VIDEO, Tab.ACCESSIBILITY, Tab.CONTROLS]:
+	for t: Tab in [Tab.VIDEO, Tab.AUDIO, Tab.ACCESSIBILITY, Tab.CONTROLS]:
 		if _tabs != null and not _tabs.is_tab_hidden(t):
 			out.append(t)
 	return out
+
+
+## A button of your own on the bottom row: Quit game, Credits, Main menu. Yours
+## stand on the left in the order you add them; Close keeps the right corner,
+## clear of them. Returns the button, so you connect its `pressed`; what it does
+## is yours. Its text goes through your translation, as any Button's does.
+func add_button(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	_own_buttons.append(b)
+	if _close != null:
+		_place_own(b)
+	return b
+
+
+func _place_own(b: Button) -> void:
+	var row := _close.get_parent()
+	if _own_gap == null:
+		# The room between the game's buttons and Close: a press meant for Close
+		# never lands on Quit.
+		_own_gap = Control.new()
+		_own_gap.name = "OwnGap"
+		_own_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_own_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(_own_gap)
+		row.move_child(_own_gap, _close.get_index())
+	row.add_child(b)
+	row.move_child(b, _own_gap.get_index())
 
 
 ## Puts the focus on the first control of the open tab, for a pad or the keys.
@@ -253,6 +322,7 @@ func _build() -> void:
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(_tabs)
 
+	var video := _page("Video")  # the pages in Tab's order; each is filled below
 	var audio := _page("Audio", 4)
 	var names: Array = KeybindSettings.bus_names()
 	if not buses.is_empty():
@@ -281,7 +351,6 @@ func _build() -> void:
 			KeybindSettings.set_muted(bus, on)
 			_changed())
 
-	var video := _page("Video")
 	_label(video, "Window mode")  # i18n
 	_window_mode = OptionButton.new()
 	_window_mode.name = "Window mode"
@@ -310,11 +379,20 @@ func _build() -> void:
 	_label(video, "Vsync")  # i18n
 	_vsync = _toggle(video, "Vsync", KeybindSettings.vsync(), func(on: bool) -> void: KeybindSettings.set_vsync(on))
 	_label(video, "UI size")  # i18n
-	_scale = _slider(video, KeybindSettings.SCALE_MIN, KeybindSettings.SCALE_MAX, 0.25, KeybindSettings.scale())
+	_scale = _slider(video, KeybindSettings.SCALE_MIN, KeybindSettings.SCALE_MAX, 0.25,
+			KeybindSettings.chosen_scale() if game_fits_window else KeybindSettings.scale())
 	_scale.name = "Scale"
+	_kept_scale = _scale.value
+	_tried_scale = _scale.value
+	# The screen holds still while the slider is under the pointer: a size that
+	# changed mid-drag would move the slider away from it.
+	_scale.drag_started.connect(func() -> void: _scale_dragging = true)
+	_scale.drag_ended.connect(func(_moved: bool) -> void:
+		_scale_dragging = false
+		_try_scale(_scale.value))
 	_scale.value_changed.connect(func(v: float) -> void:
-		KeybindSettings.set_scale(v)
-		_changed())
+		if not _scale_dragging:
+			_try_scale(v))
 	_label(video, "Frame cap")  # i18n
 	_fps = OptionButton.new()
 	_fps.name = "Frame cap"
@@ -482,7 +560,7 @@ func _build() -> void:
 	_controls.save_path = save_path
 	_controls.show_tiers = show_tiers
 	_controls.view_changed.connect(func(_tier: int) -> void: _show_rows())
-	_controls.closed.connect(func() -> void: closed.emit())
+	_controls.closed.connect(_close_now)
 	_tabs.add_child(_controls)
 
 	_keep_box = HBoxContainer.new()
@@ -504,10 +582,19 @@ func _build() -> void:
 	box.add_child(bar)
 	_close = _button(bar, "Close")  # i18n
 	_controls.close_with(_close)  # one Close, not two
-	_close.pressed.connect(func() -> void:
-		if _keep_box.visible:
-			_revert_size()
-		closed.emit())
+	_close.pressed.connect(_close_now)
+	for b in _own_buttons:  # asked for before the menu was in the tree
+		_place_own(b)
+
+
+## Close, Esc, or the Controls tab closing: a size that waits goes back at once,
+## and one on its way arrives first, so `closed` never sees a size half way.
+func _close_now() -> void:
+	_scale_dragging = false
+	_finish_ease()
+	if _keep_box.visible:
+		_revert_size(true, true)
+	closed.emit()
 
 
 ## A tab page: a grid of name, control and value.
@@ -652,8 +739,8 @@ func _retext() -> void:
 		_build_turbo()
 	for pair: Array in _texts:
 		pair[0].text = tr(pair[1])
-	for i in [Tab.AUDIO, Tab.VIDEO, Tab.ACCESSIBILITY, Tab.CONTROLS]:
-		_tabs.set_tab_title(i, tr(["Audio", "Video", "Accessibility", "Controls"][i]))  # i18n
+	for i in [Tab.VIDEO, Tab.AUDIO, Tab.ACCESSIBILITY, Tab.CONTROLS]:
+		_tabs.set_tab_title(i, tr(["Video", "Audio", "Accessibility", "Controls"][i]))  # i18n
 	var modes := ["Windowed", "Borderless fullscreen", "Exclusive fullscreen"]  # i18n
 	for i in modes.size():
 		_window_mode.set_item_text(i, tr(modes[i]))
@@ -692,7 +779,7 @@ func _retext() -> void:
 func _show_tabs() -> void:
 	if _tabs == null:
 		return
-	var want := [show_audio, show_video, show_accessibility, show_controls]
+	var want := [show_video, show_audio, show_accessibility, show_controls]  # in Tab's order
 	var first := -1
 	for i in want.size():
 		_tabs.set_tab_hidden(i, not want[i])
@@ -701,12 +788,17 @@ func _show_tabs() -> void:
 	if first >= 0 and _tabs.is_tab_hidden(_tabs.current_tab):
 		_tabs.current_tab = first
 	_tabs.tabs_visible = want.count(true) > 1
+	# Godot 4.5 shows a new TabContainer's open page a frame after it is built.
+	# A game that asks for the focus as it adds the menu needs the page now.
+	var page := _tabs.get_current_tab_control()
+	if first >= 0 and page != null:
+		page.show()
 
 
 func _show_rows() -> void:
 	if _resolution == null:
 		return
-	if not show_resolution and _keep_box.visible:
+	if not show_resolution and _keep_box.visible and _size_tried:
 		_revert_size()
 	var many := KeybindSettings.locales().size() > 1
 	var want := {"resolution": show_resolution, "contrast": show_high_contrast, "language": show_language and many,
@@ -841,23 +933,114 @@ static func _square(inside: Color) -> Texture2D:
 
 ## A new window size from the list: it shows at once and waits for Keep.
 func _try_size(item: int) -> void:
-	if not _keep_box.visible:
-		_keep_settings = KeybindSettings.settings()
-		_keep_window = get_tree().root.size
+	_finish_ease()
+	_begin_keep(_resolution)
+	_size_tried = true
 	KeybindSettings.set_resolution(_resolution.get_item_metadata(item))
 	KeybindSettings.apply()
-	_keep_left = float(keep_seconds)
-	_keep_warned = _keep_left <= 3.0
-	_keep_box.visible = true
-	_show_keep_left()
-	set_process(true)
+	_wait_for_keep(float(keep_seconds))
 	_keep.grab_focus()
 	speech.announce(_keep_question.text, true)
 
 
-## Counts down the wait for Keep; at zero the old size comes back.
+## A new UI size from the slider: the screen eases to it and it waits for Keep,
+## as a new window size does. The slider keeps the focus, so a player can go on
+## stepping; each step starts the wait again.
+func _try_scale(v: float) -> void:
+	if is_equal_approx(v, _tried_scale) or not is_inside_tree():
+		return
+	_finish_ease()
+	var asked := _keep_box.visible
+	_begin_keep(_scale)
+	var root := get_tree().root
+	var before := root.content_scale_factor
+	_tried_scale = v
+	_show_scale(v)  # a game that fits its own screens does so now, so `after` is where it ends
+	var after := root.content_scale_factor
+	if _moves() and after > 0.0 and not is_equal_approx(before, after):
+		_ease_scale(v * before / after, v)
+	_wait_for_keep(float(scale_keep_seconds))
+	if not asked:
+		speech.announce(_keep_question.text, true)
+
+
+## What is on the screen before the first try, so Revert has it to go back to.
+func _begin_keep(from: Control) -> void:
+	_keep_from = from
+	if _keep_box.visible:
+		return
+	_keep_settings = KeybindSettings.settings()
+	_keep_window = get_tree().root.size
+	_keep_factor = get_tree().root.content_scale_factor
+
+
+## Starts the wait. A window size and a UI size that wait together share the
+## question and the longer wait of the two.
+func _wait_for_keep(seconds: float) -> void:
+	_keep_left = maxf(seconds, _keep_left) if _keep_box.visible else seconds
+	_keep_warned = _keep_left <= 3.0
+	_keep_box.visible = true
+	_show_keep_left()
+	_tick()
+
+
+## The menu runs each frame only while it counts down or eases.
+func _tick() -> void:
+	set_process(_easing or (_keep_box != null and _keep_box.visible))
+
+
+func _moves() -> bool:
+	return scale_ease_seconds > 0.0 and not KeybindSettings.reduced_motion()
+
+
+## Puts a UI size on the screen, as KeybindSettings.apply() does, and nothing else.
+func _show_scale(v: float) -> void:
+	KeybindSettings.set_scale(v)
+	var root := get_tree().root if is_inside_tree() else null
+	if root != null:
+		root.content_scale_factor = KeybindSettings.chosen_scale()
+
+
+## Eases the UI size from one value to another; `done` runs when it arrives.
+func _ease_scale(from: float, to: float, done := Callable()) -> void:
+	_easing = true
+	_ease_from = from
+	_ease_to = to
+	_ease_left = scale_ease_seconds
+	_ease_done = done
+	_show_scale(from)
+	_tick()
+
+
+func _tick_ease(delta: float) -> void:
+	if not _easing:
+		return
+	_ease_left -= delta
+	if _ease_left <= 0.0:
+		_finish_ease()
+		return
+	var gone := 1.0 - _ease_left / scale_ease_seconds
+	_show_scale(lerpf(_ease_from, _ease_to, 1.0 - pow(1.0 - gone, 3.0)))  # fast first, then settling
+
+
+## Ends an ease where it was going, now.
+func _finish_ease() -> void:
+	if not _easing:
+		return
+	_easing = false
+	_ease_left = 0.0
+	_show_scale(_ease_to)
+	var done := _ease_done
+	_ease_done = Callable()
+	if done.is_valid():
+		done.call()
+	_tick()
+
+
+## Counts down the wait for Keep; at zero the old size comes back. The wait
+## holds while the slider is under the pointer.
 func _tick_keep(delta: float) -> void:
-	if not _keep_box.visible:
+	if not _keep_box.visible or _scale_dragging:
 		return
 	_keep_left -= delta
 	if _keep_left <= 0.0:
@@ -874,36 +1057,99 @@ func _show_keep_left() -> void:
 
 
 func _keep_size() -> void:
+	_finish_ease()
 	_kept_item = _resolution.selected
+	_kept_scale = _tried_scale
 	_end_keep()
 	_changed()
 
 
-func _revert_size(focus := true) -> void:
-	KeybindSettings.reset()
-	KeybindSettings.read_settings(_keep_settings)
-	KeybindSettings.apply()
+## Brings back what was on the screen before the first try. A tried UI size eases
+## back as it came, unless `at_once` (the menu is closing), Reduced motion, or a
+## window size goes back with it (the old window never showed the tried size).
+func _revert_size(focus := true, at_once := false) -> void:
+	_finish_ease()
 	var root := get_tree().root if is_inside_tree() else null
-	if root != null and DisplayServer.get_name() != "headless" \
+	var tried := _tried_scale
+	var with_window := _size_tried
+	var shown := root.content_scale_factor if root != null else _keep_factor
+	var all := _without_tries(KeybindSettings.settings())
+	KeybindSettings.reset()
+	KeybindSettings.read_settings(all)
+	KeybindSettings.apply()
+	# Only a tried window size is taken back: a window the player dragged to a new
+	# size while a UI size waited stays as they left it.
+	if with_window and root != null and DisplayServer.get_name() != "headless" \
 			and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED \
 			and root.size != _keep_window:
 		root.size = _keep_window
 		root.move_to_center()
 	_resolution.select(_kept_item)
+	_scale.set_value_no_signal(_kept_scale)
+	_show_value(_scale)
+	_tried_scale = _kept_scale
 	_end_keep(focus)
+	if root == null:
+		return
+	if not at_once and not with_window and _moves() and shown > 0.0 and not is_equal_approx(tried, _kept_scale) \
+			and not is_equal_approx(shown, _keep_factor):
+		# The tried size stays in the settings only for as long as the way back takes.
+		_ease_scale(tried, tried * _keep_factor / shown, _put_kept_scale_back)
+	else:
+		_put_kept_scale_back()
 
 
+## The UI size from before the try, and nothing else: a choice made on another
+## row while the screen eased back stays.
+func _put_kept_scale_back() -> void:
+	var all := _kept(KeybindSettings.settings(), ["video/scale"])
+	KeybindSettings.reset()
+	KeybindSettings.read_settings(all)
+	var root := get_tree().root if is_inside_tree() else null
+	if root != null and not is_equal_approx(root.content_scale_factor, _keep_factor):
+		root.content_scale_factor = _keep_factor
+
+
+## `all` with a size that still waits for Keep taken out, so a change on another
+## row never saves it and Revert takes back nothing else.
+func _without_tries(all: Dictionary) -> Dictionary:
+	return _kept(all, ["video/resolution", "video/scale"]) if _keep_box.visible else all
+
+
+## `all` with these settings as they were before the first try.
+func _kept(all: Dictionary, names: Array) -> Dictionary:
+	for rest: String in names:
+		var key := KeybindSettings.KEY + rest
+		if _keep_settings.has(key):
+			all[key] = _keep_settings[key]
+		else:
+			all.erase(key)
+	return all
+
+
+## Hides the question. The focus goes back to the row that asked when the
+## question had it, or nothing did; a player who moved on is left where they are.
 func _end_keep(focus := true) -> void:
+	var focused := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	var loose := focused == null or _keep_box.is_ancestor_of(focused)
 	_keep_box.visible = false
-	set_process(false)
-	if focus and _resolution.is_visible_in_tree():
-		_resolution.grab_focus()
+	_size_tried = false
+	_tick()
+	if not (focus and loose):
+		return
+	if _keep_from != null and _keep_from.is_visible_in_tree():
+		_keep_from.grab_focus()
+	elif focused != null and _tabs != null and is_visible_in_tree():
+		# The row the size came from is on another tab now: a pad or the keys
+		# keep a place to stand, the open tab's first control.
+		grab_first_focus()
 
 
 func _changed() -> void:
+	_finish_ease()  # a size on its way is never what gets saved
 	KeybindSettings.apply()
 	if save_path != "":
-		var all := KeybindSettings.settings()
+		var all := _without_tries(KeybindSettings.settings())
 		all.merge(KeybindAssist.settings())
 		all.merge(KeybindPress.settings())
 		all.merge(KeybindTurbo.settings())

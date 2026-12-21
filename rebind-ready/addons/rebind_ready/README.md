@@ -43,7 +43,7 @@ What is in it:
   until the player presses Apply.
 - [Panic reset](#panic-reset): a launch option or a held combo at start puts the
   default controls back for a player who locked themselves out.
-- [Settings menu](#settings-menu): Audio, Video, Accessibility and Controls in
+- [Settings menu](#settings-menu): Video, Audio, Accessibility and Controls in
   tabs, saved in the same file as the keys; keep only the tabs you want.
 - [Accessibility](#accessibility): how the kit meets XAG 107 and the Game
   Accessibility Guidelines, line by line.
@@ -1413,12 +1413,17 @@ with no tag, such as one of your own, always shows.
 `KeybindSettingsMenu` is a whole settings screen in tabs. Esc closes it on
 every tab, as Close does (`esc_closes`); a wait for a key on the Controls tab
 takes Esc first. `KeybindSettingsMenu.access_theme(your_theme, font_size)`
-gives any screen of yours the menu's text size and high contrast in one call:
+gives any screen of yours the menu's text size and high contrast in one call.
+`add_button("Quit game")` puts a button of your own on the bottom row and
+returns it; what its press does is yours (the demo's menu has Controls and Quit
+this way). Your buttons stand on the left in the order you add them and Close
+keeps the right corner, so a press meant for Close never lands on Quit. The
+menu opens on its first tab, Video:
 
 | Tab | What the player sets |
 | --- | --- |
+| Video | The window mode (windowed, borderless fullscreen or exclusive fullscreen), the window size, vsync, the UI size (50% to 200%; `KeybindSettings.chosen_scale()` gives a game that already fits its screens to the window the player's choice to multiply by, as the demo does, and such a game sets `game_fits_window` so the row starts at 100%) and a frame cap (none, 30, 60, 120, 144 or 240 frames a second). |
 | Audio | A volume (0 to 100%) and a mute for each audio bus of your layout. |
-| Video | The window mode (windowed, borderless fullscreen or exclusive fullscreen), the window size, vsync, the UI size (50% to 200%; `KeybindSettings.chosen_scale()` gives a game that already fits its screens to the window the player's choice to multiply by, as the demo does) and a frame cap (none, 30, 60, 120, 144 or 240 frames a second). |
 | Accessibility | The text size (75% to 200%), reduced motion, the screen reader, high contrast, the button prompts (Auto, Xbox, PlayStation, Switch or Generic) and the language. The Controls view (Basic, Moderate or Advanced) sets how many rows show here and on the Controls tab. |
 | Controls | The Controls screen, the same `KeybindControls` as on its own. |
 
@@ -1454,6 +1459,17 @@ default) puts the old size back and saves nothing. The list holds the common
 sizes that fit the screen, smallest first, plus the size in use. The size is
 for windowed mode; fullscreen keeps the screen's own size.
 
+A new UI size asks the same way, with the same Keep and Revert. The screen eases
+to the size in a quarter of a second (`scale_ease_seconds`; 0, or Reduced
+motion, changes it at once). The slider keeps the focus, so a player can go on
+stepping, and each step starts the wait again. A slider dragged with the mouse
+changes the screen when it is let go, so it does not move away from the
+pointer. Keep saves the size. Revert, or no answer within `scale_keep_seconds`
+(30 by default), eases the old size back and saves nothing; Close puts it back
+at once. While a size waits, a change on another row is saved without it, and
+Revert takes back the size alone. A window size and a UI size that wait
+together share the question and the longer wait of the two.
+
 High contrast turns the menu's words white on black, with a yellow ring on the
 control that has the focus; it builds on your theme like the text size does.
 A game with speech can offer subtitle choices on the same tab: on or off, a size
@@ -1480,6 +1496,9 @@ menu.show_resolution = false      # the window size row and its Keep question
 menu.show_high_contrast = false   # the high contrast row
 menu.show_language = false        # the language row
 menu.keep_seconds = 15            # how long a new size waits for Keep
+menu.scale_keep_seconds = 20      # how long a new UI size waits for Keep
+menu.scale_ease_seconds = 0.0     # the screen takes a new UI size at once
+menu.game_fits_window = true      # your game multiplies its own fit by chosen_scale()
 ```
 
 The pad's A (or Cross) presses the focused button, check box or list on every
@@ -1535,8 +1554,10 @@ straight into `tr()`, so use the script after a change.
 Space or A to jump, E or X to recolour it, the wheel or +/- to zoom. Each
 press names itself for a moment, as "E: Interact. Changes the square's
 colour." Esc or
-Start pauses the game (`get_tree().paused`) and opens the Controls screen, which
-works while paused; closing it lets the game go on.
+Start pauses the game (`get_tree().paused`) and opens the Settings menu. Its
+Controls button opens the Controls screen, which works while paused; closing
+either lets the game go on. On a desktop the menu also has Quit, which closes
+the demo; in a browser tab or on a phone there is no Quit.
 
 - **Prompts that follow the device.** Under the hint line, `KeybindPrompt`s
   show Jump, Interact and Pause, and a line names the device in use. Press a key
@@ -1548,7 +1569,7 @@ works while paused; closing it lets the game go on.
   (`menu_style`).
 - **When a key is taken.** The picker beside it sets `conflict_rule`: Move it,
   Swap, Refuse or Allow both. Open the screen and bind a key that another action
-  holds to see each rule.
+  holds to see each rule. The bar's caption for it is Key in use.
 - **Touch controls.** On a touch screen a stick and Jump, Interact and Pause buttons show, made with `KeybindTouch`.
   The stick sits bottom left, Jump and Interact bottom right and Pause top right,
   and they hide while the Controls screen is open. On a short screen, such as a
@@ -1596,6 +1617,10 @@ works while paused; closing it lets the game go on.
   F3 shows a debug line. Each of them can be bound again on the Controls screen.
 
 The pickers stay usable while the screen is open, so a change shows at once.
+Each option on the bar has a tooltip that says what it does and how to try it.
+The top right corner says "Demo mode" and has a Support Me button, which opens
+the Buy Me a Coffee page in the browser. It is the demo's one link; the addon's
+own files hold none, so a game that uses the addon shows it to nobody.
 
 The demo runs in a web browser too. `tools/web_demo.py` in the GitHub repo
 exports it with the project's `Web` preset (single-threaded, so any static host
@@ -2155,8 +2180,10 @@ and `AXES`, `Stick.LEFT` / `Stick.RIGHT`, `SENSITIVITY_MIN`, `SENSITIVITY_MAX`,
 
 `KeybindSettingsMenu` (see Settings menu): `show_audio`, `show_video`,
 `show_accessibility`, `show_controls`, `show_resolution`, `show_high_contrast`,
-`show_subtitles`, `show_language`, `keep_seconds`, `buses`, `bus_words`, `title`,
+`show_subtitles`, `show_language`, `keep_seconds`, `scale_keep_seconds`,
+`scale_ease_seconds`, `game_fits_window`, `buses`, `bus_words`, `title`,
 `save_path`, `controls()`, `open_tab(tab)`, `shown_tabs()`, `grab_first_focus()`,
+`add_button(text)`,
 the `settings_changed` and `closed` signals, and `Tab`.
 
 `KeybindDevices` (static, see The device in use): `kind`, `family`, `device`,

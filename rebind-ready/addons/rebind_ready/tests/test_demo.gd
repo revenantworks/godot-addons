@@ -56,7 +56,7 @@ static func _clear_save() -> void:
 			DirAccess.remove_absolute(p)
 
 
-func test_the_demo_runs_and_pause_opens_the_controls() -> void:
+func test_the_demo_runs_and_pause_opens_the_settings_menu() -> void:
 	var demo: Node = (load(DEMO) as PackedScene).instantiate()
 	add_child_autofree(demo)
 	await wait_process_frames(2)
@@ -73,8 +73,12 @@ func test_the_demo_runs_and_pause_opens_the_controls() -> void:
 	esc.physical_keycode = KEY_ESCAPE
 	esc.pressed = true
 	demo._unhandled_input(esc)
-	assert_true(controls.visible, "pause opens the Controls screen")
+	assert_not_null(demo.settings_menu, "pause opens the Settings menu")
 	assert_true(get_tree().paused, "and pauses the game")
+	(demo.settings_menu.find_child("ToControls", true, false) as Button).pressed.emit()
+	assert_null(demo.settings_menu, "its Controls button closes the menu")
+	assert_true(controls.visible, "and opens the Controls screen")
+	assert_true(get_tree().paused, "in a game still paused")
 	# A rebind works in the paused demo: the key goes in through the engine's input.
 	controls.begin_capture("jump", 0)
 	var j := InputEventKey.new()
@@ -370,6 +374,7 @@ func test_esc_pauses_the_game_and_closes_the_settings_menu() -> void:
 	assert_not_null(menu, "Settings opens the Settings menu")
 	assert_true(get_tree().paused, "over a paused game")
 	assert_false(menu.show_controls, "the Controls screen has its own key")
+	assert_true(menu.game_fits_window, "the demo fits its own screens, so UI size starts at 100%")
 	await wait_process_frames(1)
 	var size := menu.find_child("Text size", true, false) as HSlider
 	assert_not_null(size, "the Accessibility tab is there")
@@ -381,10 +386,32 @@ func test_esc_pauses_the_game_and_closes_the_settings_menu() -> void:
 	assert_false(demo.controls.visible, "and does not open the Controls screen")
 	assert_false(get_tree().paused)
 	demo._unhandled_input(_key_event(KEY_ESCAPE))
-	assert_true(demo.controls.visible, "in the game Esc pauses")
-	demo.controls.closed.emit()
+	assert_not_null(demo.settings_menu, "in the game Esc pauses and opens the menu")
+	assert_true(get_tree().paused)
+	assert_false(demo.controls.visible)
+	var focus := demo.get_viewport().gui_get_focus_owner()
+	assert_true(focus != null and demo.settings_menu.is_ancestor_of(focus),
+			"the focus starts in the menu, so a pad or the keys reach its buttons")
+	var start := InputEventJoypadButton.new()
+	start.button_index = JOY_BUTTON_START
+	start.pressed = true
+	demo._unhandled_input(start)
+	assert_null(demo.settings_menu, "Start, which opens the menu on a pad, closes it too")
+	assert_false(get_tree().paused)
+	demo._unhandled_input(start)
+	assert_not_null(demo.settings_menu, "and opens it again")
+	var quit := demo.settings_menu.find_child("Quit", true, false) as Button
+	assert_not_null(quit, "with a way out of the demo where it has a window")
+	assert_true(quit.pressed.is_connected(demo.quit_demo))
+	var row := quit.get_parent()
+	assert_eq(row.get_children().map(func(b: Node) -> String: return String(b.name)), ["ToControls", "Quit", "OwnGap", "Close"])
+	assert_eq(quit.text, "Quit", "a Button translates its own text: the demo hands it over untranslated")
+	demo.close_settings()
+	demo.offers_quit = false
 	demo._unhandled_input(_key_event(KEY_F1))
 	assert_not_null(demo.settings_menu, "F1 opens the Settings menu")
+	assert_null(demo.settings_menu.find_child("Quit", true, false), "no Quit in a browser tab or on a phone")
+	assert_not_null(demo.settings_menu.find_child("ToControls", true, false))
 	demo.close_settings()
 
 
@@ -541,7 +568,9 @@ func test_every_word_of_the_demo_is_in_the_template() -> void:
 	var words: Array = []
 	words.append_array((demo_script.get_script_constant_map()["PICTURE_NAMES"] as Dictionary).values())
 	words.append_array([demo_script.get_script_constant_map()["TIP"], demo_script.get_script_constant_map()["NET_LINE"],
-			"Wait for Apply", "Settings", "Taken keys", "Back", "Spin", "Pictures", "Menu style", "Demo"])
+			"Wait for Apply", "Settings", "Key in use", "Back", "Spin", "Pictures", "Menu style", "Theme",
+			"Support Me", "Demo mode", "Quit", "Closes the demo.", "Pauses the game and opens the Settings menu.",
+			"To try it: open Controls, click Jump's key, then press the key Move up uses."])
 	for w: String in words:
 		assert_string_contains(pot, 'msgid "%s"' % w)
 
@@ -929,6 +958,9 @@ func test_the_theme_and_its_light_or_dark_are_two_pickers_side_by_side() -> void
 	assert_not_null(theme_picker)
 	assert_not_null(mode_picker)
 	assert_eq(theme_picker.get_parent(), mode_picker.get_parent(), "the light or dark switch sits next to the theme")
+	var caption := theme_picker.get_parent().get_child(0) as Label
+	assert_not_null(caption, "the two pickers have a caption, as the others do")
+	assert_eq(caption.text, "Theme")
 	assert_eq(demo.LOOK_NAMES.values(), ["Auto", "Light", "Dark"])
 	var card := demo.find_child("TopCard", true, false) as PanelContainer
 	for theme: int in demo.THEME_NAMES:
@@ -1020,7 +1052,7 @@ func test_the_ui_size_multiplies_the_fit_to_the_window() -> void:
 
 func test_esc_leaves_the_controls_screen_when_esc_plays_another_part() -> void:
 	var demo: Node = await _demo()
-	demo._unhandled_input(_key_event(KEY_ESCAPE))
+	demo._open_controls()
 	assert_true(demo.controls.visible)
 	demo.controls.begin_capture("pause", 0)
 	demo.controls.capture_event(_key_event(KEY_P))

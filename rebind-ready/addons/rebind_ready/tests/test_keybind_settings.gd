@@ -207,7 +207,10 @@ func test_apply_leaves_a_choice_never_made_alone() -> void:
 
 func test_the_menu_has_four_tabs_with_controls_last() -> void:
 	var m: KeybindSettingsMenu = await _open()
-	assert_eq(m.shown_tabs(), [Tab.AUDIO, Tab.VIDEO, Tab.ACCESSIBILITY, Tab.CONTROLS] as Array[Tab])
+	assert_eq(m.shown_tabs(), [Tab.VIDEO, Tab.AUDIO, Tab.ACCESSIBILITY, Tab.CONTROLS] as Array[Tab])
+	assert_eq(m._tabs.get_tab_title(0), "Video", "Video stands first")
+	assert_eq(m._tabs.current_tab, Tab.VIDEO, "and the menu opens on it")
+	assert_eq(m._tabs.get_current_tab_control().name, "Video")
 	assert_true(m._tabs.tabs_visible)
 	assert_true(m.controls() is KeybindControls)
 	assert_eq(m.controls().save_path, PATH)
@@ -252,6 +255,7 @@ func test_a_change_in_the_menu_applies_and_saves() -> void:
 func test_the_settings_survive_a_save_of_the_controls_tab() -> void:
 	var m: KeybindSettingsMenu = await _open()
 	(m.find_child("Scale", true, false) as HSlider).value = 1.25
+	(m.find_child("Keep", true, false) as Button).pressed.emit()
 	assert_eq(m.controls()._save(), OK)
 	KeybindSettings.reset()
 	KeybindSettings.read_settings(KeybindStore.load(PATH)["settings"])
@@ -418,6 +422,320 @@ func test_the_keyboard_alone_keeps_a_resolution() -> void:
 	await _key(m, KEY_ENTER)
 	assert_false((m.find_child("Keep resolution", true, false) as Control).visible)
 	assert_eq(KeybindStore.get_setting("menu/video/resolution", Vector2i(), PATH), size)
+
+
+func _video_with_ui_size(setup := Callable()) -> KeybindSettingsMenu:
+	var m: KeybindSettingsMenu = await _open(setup)
+	m.open_tab(Tab.VIDEO)
+	await wait_process_frames(1)
+	return m
+
+
+func test_a_new_ui_size_waits_thirty_seconds_for_keep_before_it_saves() -> void:
+	KeybindSettings.set_reduced_motion(true)  # at once here; the easing has its own test
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	slider.value = 1.5
+	assert_eq(KeybindSettings.chosen_scale(), 1.5, "it shows at once")
+	assert_false(FileAccess.file_exists(PATH), "nothing is saved yet")
+	var box: Control = m.find_child("Keep resolution", true, false)
+	assert_true(box.is_visible_in_tree(), "it asks, as a new window size does")
+	assert_string_contains((box.find_child("Keep question", true, false) as Label).text, "30")
+	(box.find_child("Keep", true, false) as Button).pressed.emit()
+	assert_false(box.visible)
+	assert_eq(KeybindSettings.chosen_scale(), 1.5)
+	assert_eq(KeybindStore.get_setting("menu/video/scale", 0.0, PATH), 1.5)
+
+
+func test_the_old_ui_size_comes_back_when_the_thirty_seconds_run_out() -> void:
+	KeybindSettings.set_reduced_motion(true)
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var was := slider.value
+	var screen := get_tree().root.content_scale_factor
+	slider.value = 1.5
+	var box: Control = m.find_child("Keep resolution", true, false)
+	m._tick_keep(29.5)
+	assert_true(box.visible, "half a second is left")
+	m._tick_keep(1.0)
+	assert_false(box.visible)
+	assert_eq(slider.value, was, "the slider is back")
+	assert_eq(get_tree().root.content_scale_factor, screen, "and so is the screen")
+	assert_false(KeybindSettings.settings().has("menu/video/scale"), "a size never kept is not a choice")
+	assert_false(FileAccess.file_exists(PATH))
+
+
+func test_another_ui_size_starts_the_wait_again_and_revert_goes_back_to_the_first() -> void:
+	KeybindSettings.set_reduced_motion(true)
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var was := slider.value
+	slider.grab_focus()
+	slider.value = 1.5
+	m._tick_keep(20.0)
+	slider.value = 1.25
+	var box: Control = m.find_child("Keep resolution", true, false)
+	assert_string_contains((box.find_child("Keep question", true, false) as Label).text, "30")
+	assert_eq(get_viewport().gui_get_focus_owner(), slider, "the slider keeps the focus, so a player can go on stepping")
+	(box.find_child("Revert", true, false) as Button).pressed.emit()
+	assert_eq(slider.value, was, "the size from before the first try")
+	assert_eq(KeybindSettings.chosen_scale(), 1.0)
+
+
+func test_a_drag_changes_the_ui_size_when_it_ends() -> void:
+	KeybindSettings.set_reduced_motion(true)
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var box: Control = m.find_child("Keep resolution", true, false)
+	slider.drag_started.emit()
+	slider.value = 1.5
+	assert_eq(KeybindSettings.chosen_scale(), 1.0, "the screen holds still while the slider is under the pointer")
+	assert_false(box.visible)
+	slider.drag_ended.emit(true)
+	assert_eq(KeybindSettings.chosen_scale(), 1.5)
+	assert_true(box.visible)
+	slider.drag_started.emit()
+	m._tick_keep(31.0)
+	assert_true(box.visible, "the wait holds while the slider is under the pointer")
+	slider.drag_ended.emit(false)
+	m._tick_keep(31.0)
+	assert_false(box.visible, "and runs on when it is let go")
+
+
+func test_the_screen_eases_to_a_new_ui_size_and_reduced_motion_jumps() -> void:
+	var m := await _video_with_ui_size(func(menu: KeybindSettingsMenu) -> void:
+		menu.scale_ease_seconds = 0.1)
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var root := get_tree().root
+	var was := root.content_scale_factor
+	slider.value = 1.5
+	assert_eq(root.content_scale_factor, was, "it starts from the size on the screen")
+	m._tick_ease(0.05)
+	assert_gt(root.content_scale_factor, was, "on its way")
+	assert_lt(root.content_scale_factor, 1.5, "and not there yet")
+	m._tick_ease(1.0)
+	assert_eq(KeybindSettings.chosen_scale(), 1.5, "and it arrives")
+	assert_eq(root.content_scale_factor, 1.5)
+	KeybindSettings.set_reduced_motion(true)
+	slider.value = 0.75
+	assert_eq(KeybindSettings.chosen_scale(), 0.75, "Reduced motion: at once")
+	assert_eq(root.content_scale_factor, 0.75)
+
+
+func test_revert_eases_the_old_ui_size_back_and_leaves_no_choice_behind() -> void:
+	var m := await _video_with_ui_size(func(menu: KeybindSettingsMenu) -> void:
+		menu.scale_ease_seconds = 0.1)
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var root := get_tree().root
+	var was := root.content_scale_factor
+	slider.value = 1.5
+	m._tick_ease(1.0)
+	var box: Control = m.find_child("Keep resolution", true, false)
+	(box.find_child("Revert", true, false) as Button).pressed.emit()
+	assert_false(box.visible, "the question goes at once")
+	assert_eq(slider.value, 1.0, "and the slider is back at once")
+	assert_eq(root.content_scale_factor, 1.5, "the screen starts back from the tried size")
+	m._tick_ease(0.05)
+	assert_lt(root.content_scale_factor, 1.5, "on its way back")
+	assert_gt(root.content_scale_factor, was)
+	m._tick_ease(1.0)
+	assert_eq(root.content_scale_factor, was)
+	assert_false(KeybindSettings.settings().has("menu/video/scale"), "a size never kept is not a choice")
+	assert_false(m.is_processing(), "nothing left to count or ease")
+
+
+func test_a_ui_size_still_waiting_is_not_saved_by_another_row_and_revert_takes_back_only_the_size() -> void:
+	KeybindSettings.set_reduced_motion(true)
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	slider.value = 1.5
+	var vsync: CheckButton = m.find_child("Vsync", true, false)
+	vsync.button_pressed = not vsync.button_pressed
+	assert_eq(KeybindStore.get_setting("menu/video/vsync", null, PATH), vsync.button_pressed, "the other row is saved")
+	assert_eq(KeybindStore.get_setting("menu/video/scale", 0.0, PATH), 0.0, "the size that waits is not")
+	m._tick_keep(31.0)
+	assert_eq(KeybindSettings.vsync(), vsync.button_pressed, "the other choice stays")
+	assert_false(KeybindSettings.settings().has("menu/video/scale"))
+
+
+func test_the_keyboard_alone_changes_the_ui_size_and_keeps_it() -> void:
+	KeybindSettings.set_reduced_motion(true)
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	slider.grab_focus()
+	await _key(m, KEY_RIGHT)
+	assert_eq(slider.value, 1.25, "one step")
+	var keep: Button = m.find_child("Keep", true, false)
+	for _i in 8:
+		if get_viewport().gui_get_focus_owner() == keep:
+			break
+		await _key(m, KEY_DOWN)
+	assert_eq(get_viewport().gui_get_focus_owner(), keep, "down from the slider reaches Keep")
+	await _key(m, KEY_ENTER)
+	assert_eq(KeybindStore.get_setting("menu/video/scale", 0.0, PATH), 1.25)
+	assert_eq(get_viewport().gui_get_focus_owner(), slider, "and the focus is back on the slider")
+	# Answered from another tab, the slider is out of sight: the focus goes to
+	# that tab's first control, never nowhere.
+	await _key(m, KEY_RIGHT)
+	var tabs := m._tabs as TabContainer
+	m.open_tab(Tab.AUDIO)
+	await wait_process_frames(1)
+	assert_false(slider.is_visible_in_tree())
+	keep.grab_focus()
+	await _key(m, KEY_ENTER)
+	assert_eq(KeybindStore.get_setting("menu/video/scale", 0.0, PATH), 1.5)
+	var now := get_viewport().gui_get_focus_owner()
+	assert_not_null(now, "Keep on another tab leaves the focus somewhere")
+	assert_true(now != null and tabs.get_current_tab_control().is_ancestor_of(now), "on the open tab")
+
+
+func test_a_game_adds_its_own_buttons_before_close() -> void:
+	var m := await _open()
+	var quit := m.add_button("Quit game")
+	var credits := m.add_button("Credits")
+	var close := m._close as Button
+	assert_eq(quit.get_parent(), close.get_parent(), "on the menu's bottom row")
+	var gap := close.get_parent().get_node("OwnGap") as Control
+	assert_eq(close.get_parent().get_children(), [quit, credits, gap, close], "in the order added, Close last")
+	assert_eq(gap.size_flags_horizontal, Control.SIZE_EXPAND_FILL,
+			"the room between them and Close: a press meant for Close never lands on Quit")
+	await wait_process_frames(2)
+	assert_gt(close.global_position.x - credits.get_global_rect().end.x, credits.size.x,
+			"Close keeps the right corner, the game's buttons the left")
+	assert_eq(quit.text, "Quit game")
+	assert_eq(quit.focus_mode, Control.FOCUS_ALL, "a pad or the keys reach it")
+	watch_signals(m)
+	quit.pressed.emit()
+	assert_signal_not_emitted(m, "closed", "what a press does is the game's")
+	# Asked for before the menu is in the tree, it is placed when the menu builds.
+	var early := KeybindSettingsMenu.new()
+	early.save_path = PATH
+	var b := early.add_button("Main menu")
+	add_child_autofree(early)
+	# The README's example asks for the focus in the frame it adds the menu.
+	early.grab_first_focus()
+	var first := get_viewport().gui_get_focus_owner()
+	assert_true(first != null and early.is_ancestor_of(first), "the focus is in the menu at once: %s" % first)
+	await wait_process_frames(1)
+	assert_eq((early._close as Button).get_parent().get_children(), [b, early._own_gap, early._close])
+	# A menu dropped before it is ever shown takes its button along.
+	var dropped := KeybindSettingsMenu.new()
+	var orphan := dropped.add_button("Credits")
+	dropped.free()
+	assert_false(is_instance_valid(orphan), "no button outlives a menu that was never shown")
+
+
+func test_close_puts_a_waiting_ui_size_back_at_once() -> void:
+	var m := await _video_with_ui_size(func(menu: KeybindSettingsMenu) -> void:
+		menu.scale_ease_seconds = 0.1)
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var root := get_tree().root
+	var was := root.content_scale_factor
+	slider.value = 1.5
+	watch_signals(m)
+	(m._close as Button).pressed.emit()
+	assert_signal_emitted(m, "closed")
+	assert_eq(root.content_scale_factor, was, "no ease on the way out")
+	assert_false(KeybindSettings.settings().has("menu/video/scale"))
+	assert_false(m.is_processing())
+	assert_false(FileAccess.file_exists(PATH), "and nothing was saved")
+
+
+func test_close_right_after_revert_leaves_no_size_half_way() -> void:
+	var m := await _video_with_ui_size(func(menu: KeybindSettingsMenu) -> void:
+		menu.scale_ease_seconds = 0.1)
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var root := get_tree().root
+	var was := root.content_scale_factor
+	slider.value = 1.5
+	m._tick_ease(1.0)
+	(m.find_child("Revert", true, false) as Button).pressed.emit()
+	m._tick_ease(0.03)
+	(m._close as Button).pressed.emit()
+	assert_eq(root.content_scale_factor, was)
+	assert_false(KeybindSettings.settings().has("menu/video/scale"), "a game that saves on closed saves no in-between size")
+
+
+func test_a_window_size_and_a_ui_size_that_wait_together_go_back_at_once() -> void:
+	var m := await _video_with_ui_size(func(menu: KeybindSettingsMenu) -> void:
+		menu.scale_ease_seconds = 0.1)
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var root := get_tree().root
+	var was := root.content_scale_factor
+	slider.value = 1.5
+	m._tick_ease(1.0)
+	m._tick_keep(25.0)
+	_pick_other_size(m)
+	var box: Control = m.find_child("Keep resolution", true, false)
+	assert_string_contains((box.find_child("Keep question", true, false) as Label).text, "10",
+			"the longer wait of the two is not cut short below the window size's own")
+	(box.find_child("Revert", true, false) as Button).pressed.emit()
+	assert_eq(root.content_scale_factor, was, "both back, with no ease to a size the old window never had")
+	assert_false(m.is_processing())
+	assert_false(KeybindSettings.settings().has("menu/video/scale"))
+	assert_false(KeybindSettings.settings().has("menu/video/resolution"))
+
+
+func test_a_game_that_multiplies_its_own_fit_eases_from_the_size_on_the_screen() -> void:
+	var root := get_tree().root
+	var fit := func() -> void:  # what the demo's _fit_controls does: twice the player's size
+		var want := 2.0 * KeybindSettings.chosen_scale()
+		if not is_equal_approx(root.content_scale_factor, want):
+			root.content_scale_factor = want
+	root.size_changed.connect(fit)
+	root.content_scale_factor = 2.0
+	var m := await _video_with_ui_size(func(menu: KeybindSettingsMenu) -> void:
+		menu.game_fits_window = true
+		menu.scale_ease_seconds = 0.1)
+	var slider := m.find_child("Scale", true, false) as HSlider
+	slider.value = 1.5
+	assert_almost_eq(root.content_scale_factor, 2.0, 0.001, "it starts from the size on the screen")
+	m._tick_ease(0.05)
+	assert_between(root.content_scale_factor, 2.01, 2.99, "on its way")
+	m._tick_ease(1.0)
+	assert_almost_eq(root.content_scale_factor, 3.0, 0.001, "the fit times the new size")
+	(m.find_child("Revert", true, false) as Button).pressed.emit()
+	assert_almost_eq(root.content_scale_factor, 3.0, 0.001, "back from where it was")
+	m._tick_ease(1.0)
+	assert_almost_eq(root.content_scale_factor, 2.0, 0.001)
+	assert_false(KeybindSettings.settings().has("menu/video/scale"))
+	root.size_changed.disconnect(fit)
+
+
+func test_a_click_on_the_sliders_track_holds_the_screen_until_the_button_is_let_go() -> void:
+	KeybindSettings.set_reduced_motion(true)
+	var m := await _video_with_ui_size()
+	var slider := m.find_child("Scale", true, false) as HSlider
+	var box: Control = m.find_child("Keep resolution", true, false)
+	var r := slider.get_global_rect()
+	var at := Vector2(r.position.x + r.size.x * 0.8, r.get_center().y)
+	var down := InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT
+	down.button_mask = MOUSE_BUTTON_MASK_LEFT
+	down.position = at
+	down.global_position = at
+	down.pressed = true
+	m.get_viewport().push_input(down, true)
+	assert_gt(slider.value, 1.0, "the slider follows the pointer")
+	assert_eq(KeybindSettings.chosen_scale(), 1.0, "the screen holds still under it")
+	assert_false(box.visible)
+	var up := down.duplicate() as InputEventMouseButton
+	up.pressed = false
+	up.button_mask = 0
+	m.get_viewport().push_input(up, true)
+	assert_eq(KeybindSettings.chosen_scale(), slider.value, "let go: the size is on the screen")
+	assert_true(box.visible)
+
+
+func test_a_game_that_fits_its_own_screens_starts_the_ui_size_at_the_players_choice() -> void:
+	get_tree().root.content_scale_factor = 1.5  # a large window, fitted by the game or by the project
+	var plain := await _open()
+	assert_eq((plain.find_child("Scale", true, false) as HSlider).value, 1.5,
+			"a game that leaves the scale to the menu: the row shows the window's")
+	var m := await _open(func(menu: KeybindSettingsMenu) -> void:
+		menu.game_fits_window = true)
+	assert_eq((m.find_child("Scale", true, false) as HSlider).value, 1.0,
+			"a game that multiplies its own fit: 100% until the player chooses")
 
 
 func test_high_contrast_changes_the_look_and_saves() -> void:

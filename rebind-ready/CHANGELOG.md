@@ -7,6 +7,17 @@ All notable changes to Rebind Ready. Versions follow semantic versioning.
 First public release, under Apache-2.0. Godot 4.5 and later; tested on 4.5, 4.6, 4.7 and 4.8.
 Written in GDScript; a C# project calls it too.
 
+- Changed: a new UI size (Settings, Video) waits for Keep, as a new window size does. The screen eases to the size in a quarter of a second, and with no answer the old size comes back after 30 seconds (`scale_keep_seconds`, `scale_ease_seconds`; Reduced motion changes it at once). A slider dragged with the mouse changes the screen when it is let go.
+- Fixed: a size that still waits for Keep is not saved by a change on another row, and Revert takes back the size alone, not the other choices made since.
+- Fixed: in the demo on a window larger than 1280 x 720, the UI size row started at the window's own scale (150% at 1080p) before any choice, so the first move jumped. It starts at 100%; a game that fits its own screens sets `game_fits_window` on the menu.
+- Changed: every option on the demo's bar has a tooltip that says what it does and how to try it, on its caption too. The two theme pickers have a "Theme" caption, the picker for a key that another action holds reads "Key in use" (it was "Taken keys"), and the bar no longer starts with the word "Demo".
+- Added: `KeybindSettingsMenu.add_button(text)` puts a button of your own on the menu's bottom row and returns it: Quit game, Credits, Main menu. Yours stand on the left, Close keeps the right corner. A menu dropped before it is shown takes its buttons along.
+- Changed: in the demo, Esc or Start pauses the game and opens the Settings menu. It has a Controls button that leads to the Controls screen and, on a desktop, a Quit button. Start closes it again, and the focus starts inside the menu, so a pad reaches every button. Before, Esc opened the Controls screen and the demo had no way out but its window's own close button.
+- Added: the demo's top right corner says "Demo mode" and has a Support Me button that opens the Buy Me a Coffee page. It is the demo's one link; the addon's own files hold none.
+- Changed: the Settings menu's tabs start with Video (Video, Audio, Accessibility, Controls) and the menu opens on it. `Tab`'s values follow that order; code that names a tab (`Tab.AUDIO`) is unchanged.
+- Fixed: the demo's ground grid lost lines at some window sizes and zooms, so its squares looked uneven. Each line is one pixel wide at any size.
+- Fixed: on Godot 4.5, `grab_first_focus()` called in the frame the menu is added found nothing to focus, so the README's own example left a pad with no focus. The open tab is shown as the menu is built.
+- Fixed: Keep or Revert answered from another tab left the keys and a pad with no focus. It goes to the open tab's first control.
 - Fixed: the addon compiled with an error when a project turns addon warnings on (`debug/gdscript/warnings/exclude_addons=false`), and in a folder other than `res://addons/rebind_ready/`.
 - Changed: the Kenney pictures ship without `.import` files; the editor makes them on first open with Godot's defaults, so Godot 4.8 no longer rewrites 203 files.
 - Fixed: NOTICE names Kenney Input Prompts 1.5A.
