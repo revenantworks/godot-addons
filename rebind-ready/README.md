@@ -241,3 +241,8 @@ nobody who made it is liable for what it does or fails to do in your game.
 Bugs: open an issue on https://github.com/revenantworks/godot-addons with a minimal project that
 shows it, and name Rebind Ready in the title. Issues are read when time allows; no reply time is
 promised and no custom work is offered.
+
+Donations help keep the work going. They buy nothing extra: every release, fix and line of source
+is the same for everyone.
+
+<a href="https://buymeacoffee.com/revenantworks"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
