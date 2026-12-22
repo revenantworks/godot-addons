@@ -27,7 +27,7 @@ const SHOTS := [
 	{"name": "thumbnail", "step": "moved", "layout": CLOSE, "size": Vector2i(1280, 720)},
 ]
 const GIF_SIZE := Vector2i(960, 540)
-const GIF_FRAMES := 146
+const GIF_FRAMES := 160
 const FRAME_SECONDS := 0.05  # make_pictures.py plays the frames at this speed
 
 const GROUND := Color8(30, 34, 40)
@@ -162,16 +162,20 @@ func _gif() -> void:
 				c._countdown.stop()
 			40:
 				c._countdown.timeout.emit()  # one second later
-			44, 100, 118:
+			44, 116, 134:
 				pressed.visible = true
 				if i == 44:
 					c.capture_event(_key(KEY_E))
 				else:
 					demo._unhandled_input(_key(KEY_E))
-			50, 106, 124:
+			50, 122, 140:
 				pressed.visible = false
 			84:
 				demo._close_controls()
+			88:  # in a window this small a hop from the start goes behind the hints: walk clear first
+				Input.action_press("move_right")
+		if demo.player.get_global_transform_with_canvas().origin.x > CLOSE.x * 0.82:
+			Input.action_release("move_right")
 		demo._process(FRAME_SECONDS)
 		await _save(vp, "gif/frame_%03d" % i)
 	if KeybindStore.from_input_map()["jump"][0] == "key:-:%d" % KEY_E:
