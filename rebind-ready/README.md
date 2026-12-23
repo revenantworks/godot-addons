@@ -125,13 +125,11 @@ Rebind Ready reads your players' old files.
 
 ## Install
 
-Download the zip and open it somewhere outside your project. Copy only the folder
-`rebind-ready-1.0.0/addons/rebind_ready` into your project's `addons` folder; don't extract the whole
-zip into the project, or its README, LICENSE and other root files land there too. You don't need to
-enable the plugin.
+Download the zip and open it. It holds one folder, `addons`: copy that folder into your project, next
+to `project.godot`. If your project already has an `addons` folder, copy `addons/rebind_ready` into
+it. You don't need to enable the plugin.
 
-`SHA256SUMS.txt`, at the top of the zip, lists a checksum for each file, so you can check that
-nothing changed on the way.
+The release page on GitHub shows the zip's SHA-256, so you can check that nothing changed on the way.
 
 ## Use
 
