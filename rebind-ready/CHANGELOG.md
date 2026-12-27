@@ -2,6 +2,10 @@
 
 All notable changes to Rebind Ready. Versions follow semantic versioning.
 
+## [Unreleased]
+
+- Changed: the keycaps look (`keycaps_theme.tres`) has its own colours: navy panels, clearer edges, a light blue focus ring, and a gold edge on the marked row. The compact and paper looks are as they were.
+
 ## [1.0.0]
 
 First public release, under Apache-2.0. Godot 4.5 and later; tested on 4.5, 4.6, 4.7 and 4.8.
